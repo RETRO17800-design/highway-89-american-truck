@@ -1,0 +1,91 @@
+:root{
+ --glass-edge:#d9f7fb6a;--glass-ink:#f6fbfc;--glass-muted:#d1e2ec;--glass-amber:#ffd28b;--glass-mint:#b7f8ec;
+ --glass-panel:linear-gradient(150deg,rgba(43,79,92,.76),rgba(11,26,39,.90) 68%);
+ --glass-tile:linear-gradient(145deg,rgba(112,158,170,.22),rgba(11,29,41,.60));--glass-shadow:0 17px 54px #03122086,inset 0 1px 0 #fff2;
+}
+body:not(.interface-solid) :is(.sheet,.recovery-garage,.recovery-panel,.options-panel){background:var(--glass-panel);border:1px solid var(--glass-edge);color:var(--glass-ink);box-shadow:var(--glass-shadow)}
+body:not(.interface-solid) :is(.sheet,.recovery-garage,.options-panel){backdrop-filter:blur(13px) saturate(1.23);-webkit-backdrop-filter:blur(13px) saturate(1.23)}
+body:not(.interface-solid) :is(.hud .card,.bottom.card,.fuelbox.card,.recovery-cue,.rg-spec,.rg-job,.rg-choice,.rg-stat,.rg-footer,.rg-practice-callout,.rg-rover-callout){background:var(--glass-tile);border-color:#c5f3f85c;color:var(--glass-ink)}
+body:not(.interface-solid) :is(.hud .card,.bottom.card,.fuelbox.card){background:linear-gradient(138deg,#223c50e8,#0d2233df);box-shadow:0 5px 18px #07152163,inset 0 1px #ffffff2a}
+body:not(.interface-solid) :is(.rg-job,.rg-choice)[aria-pressed=true]{background:linear-gradient(135deg,#206b67bf,#113440d9);border-color:#79e4cd}
+body:not(.interface-solid) .rg-footer{background:linear-gradient(145deg,#234c5bf4,#122333f8)}
+body:not(.interface-solid) :is(.sheet .skyStart,.recovery-toggle,.recovery-winch,.rg-back){background:linear-gradient(140deg,#485f6aab,#192d3bd9);border-color:var(--glass-edge);color:var(--glass-ink)}
+body:not(.interface-solid) :is(.hud button.card,.sheet button.skyStart,.rg-job,.rg-choice):hover{background:linear-gradient(145deg,#3d647de8,#213e51f7);border-color:#b1e7f4}
+body:not(.interface-solid) :is(.sheet p,.rg-brief,.rg-choice-description,.rg-subtitle,.recovery-pose){color:var(--glass-muted)}
+body:not(.interface-solid) .recovery-gauge-fill{background:var(--glass-mint)}
+.hud #optionsQuick{min-width:40px}
+.options-panel{box-sizing:border-box;width:min(455px,calc(100% - 28px));max-height:calc(100% - 28px);border-radius:19px;padding:22px;border:1px solid #78909e;color:#f4f7fa;background:#182731;box-shadow:0 22px 58px #06121bb8;z-index:99}
+.options-panel::backdrop{background:#0b1b2b84}
+.options-panel h2{font-size:1.55rem;margin:0 0 6px;letter-spacing:-.03em}
+.options-panel p{color:#d5e2ea;margin:.35rem 0 1rem;line-height:1.45;font-size:.95rem}
+.options-panel fieldset{border:1px solid #9bc7d270;border-radius:10px;margin:0 0 14px;padding:10px 12px 12px}
+.options-panel legend{padding:0 6px;font-weight:750;color:#f0f8fd}
+.options-panel label{display:flex;align-items:center;min-height:43px;gap:.55rem;cursor:pointer}
+.options-panel input{accent-color:#71d6bf}
+.options-panel button{width:100%;min-height:44px;border-radius:9px;color:#fff;background:#24656e;border:1px solid #83d4d3;font-size:1rem;font-weight:750;cursor:pointer}
+.options-panel :focus-visible{outline:2px solid #cbfafa;outline-offset:3px}
+.interface-solid :is(.sheet,.recovery-garage,.recovery-panel,.options-panel){backdrop-filter:none;background:#172630}
+.interface-solid :is(.hud .card,.bottom.card,.fuelbox.card){background:#172630}
+@media (max-width:650px){body:not(.interface-solid) :is(.sheet,.recovery-garage,.options-panel){backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}}
+@media (prefers-reduced-transparency:reduce){body:not(.interface-solid) :is(.sheet,.recovery-garage,.options-panel,.recovery-panel){backdrop-filter:none;background:#182b36}}
+
+/* Compact cockpit deck: main actions stay visible; utility switches fold away. */
+.hud .top > .card:first-child{
+ width:clamp(146px,19vw,228px);max-width:42%;min-width:0;
+ padding:9px 11px;border-radius:11px;line-height:1.26;
+}
+.hud .top > .card:first-child .brand{font-size:.82rem;letter-spacing:.11em}
+.hud .top > .card:first-child .route{font-size:.78rem;margin-top:3px}
+.hud .top > .card:first-child #rendererLabel{font-size:.69rem;margin-top:4px;opacity:.83}
+.hud .top > .card:first-child .progress{margin-top:7px}
+.hud .top .tools.cockpit-deck{
+ --deck-panel:#112635f5;--deck-line:#aecdd45d;--deck-tile:#233d50;--deck-label:#c3d5df;
+ position:relative;flex:0 1 320px;width:min(320px,53vw);max-width:58%;margin-left:auto;min-width:0;
+ display:block!important;align-self:flex-start;padding:7px;pointer-events:auto;
+ color:#f4f8fa;background:var(--deck-panel);border:1px solid var(--deck-line);border-radius:12px;
+ box-shadow:0 6px 20px #06121e65,inset 0 1px #fffa;backdrop-filter:blur(8px);
+}
+.hud .cockpit-deck__header{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:0 1px 5px}
+.hud .cockpit-deck__title{font-size:.71rem;text-transform:uppercase;letter-spacing:.105em;color:var(--deck-label);font-weight:800}
+.hud .cockpit-deck__more{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:27px;min-width:52px;padding:2px 8px;
+ color:#ecf4f6;background:#afcde21c;border:1px solid #bbdfeb42;border-radius:6px;font-size:.73rem;font-weight:700;
+}
+.hud .cockpit-deck__more:hover,.hud .cockpit-deck__more[aria-expanded=true]{background:#b2d9ed39}
+.hud .cockpit-deck__chevron{width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg)}
+.hud .cockpit-deck__more[aria-expanded=true] .cockpit-deck__chevron{transform:translateY(1px) rotate(225deg)}
+.hud .cockpit-deck__core{display:grid;gap:4px}
+.hud .cockpit-deck__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.hud .cockpit-deck__context{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hud .cockpit-deck__context:not(:has(> button:not([hidden]))){display:none}
+.hud .cockpit-deck__extra{
+ position:absolute;top:calc(100% + 5px);right:-1px;left:-1px;z-index:4;padding:7px;
+ background:var(--deck-panel);border:1px solid var(--deck-line);border-radius:10px;
+ box-shadow:0 7px 24px #06121e91;max-height:48vh;overflow:auto;
+}
+.hud .cockpit-deck__utilities{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hud .top .cockpit-deck button.card:not([hidden]){
+ min-width:0;min-height:34px;margin:0;padding:4px 3px;display:flex;align-items:center;justify-content:center;
+ border-radius:6px;box-shadow:none;backdrop-filter:none;
+ font-size:.75rem;line-height:1.1;text-align:center;font-weight:650;overflow-wrap:anywhere;
+}
+.hud .top .cockpit-deck button[hidden],.hud .cockpit-deck__extra[hidden]{display:none!important}
+.hud .top .cockpit-deck #optionsQuick:not([hidden]){min-width:0;font-size:1rem}
+.hud .top .cockpit-deck #fly{font-weight:850}
+.hud .top .cockpit-deck button:focus-visible{outline:2px solid #e5fbfc;outline-offset:1px;z-index:1}
+.hud .top .cockpit-deck button:disabled{opacity:.66}
+.interface-solid .hud .top .cockpit-deck{--deck-panel:#172630;backdrop-filter:none}
+@media(max-width:620px){
+ .hud .top .tools.cockpit-deck{flex:0 1 54vw;width:54vw}
+ .hud .top .cockpit-deck button.card:not([hidden]){font-size:.72rem;min-height:36px}
+ .hud .cockpit-deck__grid{gap:3px}
+ .hud .cockpit-deck__quick > #sos.signal{grid-column:span 2}
+ .hud .cockpit-deck__quick:has(> #sos.signal){grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(pointer:coarse){
+ .hud .top .cockpit-deck button.card:not([hidden]){min-height:40px}
+ .hud .cockpit-deck__more{min-height:38px}
+}
+@media(prefers-reduced-transparency:reduce){
+ .hud .top .tools.cockpit-deck{--deck-panel:#172630;backdrop-filter:none}
+}

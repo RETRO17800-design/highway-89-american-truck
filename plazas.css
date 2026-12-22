@@ -1,0 +1,27 @@
+#order89{display:none!important}
+#shops89,#board{box-sizing:border-box;margin:auto;background:linear-gradient(145deg,#152736,#0d1926);border:1px solid #52677a;border-radius:16px;box-shadow:0 26px 90px #0007;color:#f5fafc;width:min(510px,94vw);max-height:92dvh;padding:clamp(14px,3.3vw,26px);font:500 15px/1.42 system-ui,sans-serif;pointer-events:auto;touch-action:pan-y;overscroll-behavior:contain}
+#board{width:min(725px,94vw)}
+#shops89::backdrop,#board::backdrop{background:#07121ccb;backdrop-filter:blur(5px)}
+#shops89 h2,#board h2{margin:6px 44px 8px 0;font:820 clamp(22px,4vw,29px)/1.12 system-ui;letter-spacing:-.035em}
+#shops89 p,#board p{color:#c4d4e3;font-size:14px;margin:10px 0 16px}
+#shopBrand,#board .brand{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:#ffbe65;font-weight:850}
+#shopItems{display:grid;gap:8px}
+#shopItems button,#board #listings button{cursor:pointer;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px;padding:14px 16px;text-align:left;letter-spacing:0;color:white;font:720 15px/1.35 system-ui;border:1px solid #345366;border-radius:10px;background:#1b3444}
+#shopItems button span,#board #listings strong{color:#8ceddc;font-weight:700;font-size:13px;text-align:right}
+#shopItems button small{grid-column:1/-1;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#ffcb84}
+#shopItems button:hover,#board #listings button:hover{background:#224558;border-color:#7adac8}
+#shopItems button:disabled{opacity:.55;cursor:default}
+#shopItems button:last-child:not(:has(span)){background:#ffbe62;color:#13212b;display:block;text-align:center}
+#shops89 form,#board form{float:right}
+#shops89 form button,#board form button{padding:0;font:500 22px/1 system-ui;width:34px;height:34px;border:1px solid #60778c;background:#122636;border-radius:9px;color:#fff;cursor:pointer}
+#shops89 #shopStatus{font-size:13px;margin-bottom:0;color:#9ff3dc}
+#shopStatus:empty{display:none}
+#board #listings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:9px;max-height:none;overflow:visible}
+#board #listings button{align-content:start;padding:15px 14px}
+#board #listings button.won b:before{content:'✓  ';color:#75efd0}
+#board #listings span{font-size:13px;line-height:1.4;grid-column:1/-1;color:#c6d6e5;font-weight:500}
+#mainActions #hq89,#mainActions #plazas89{background:#1a4048ec;border-color:#80d8cf8c}
+body.player89 #context89 button{pointer-events:auto;color:#162530;background:#ffcc7a;font-size:13px;border:1px solid #ffe497;box-shadow:0 4px 15px #0913243b}
+body.player89 .welcome89 #eyebrow{display:block;font-size:11px;color:#83ede0}
+@media(max-width:610px){#board #listings{grid-template-columns:1fr}#shopItems button{padding:11px 10px}#shopItems button span{font-size:11px}}
+@media(max-height:530px){body.player89 .welcome89 #mainActions:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}body.player89 #mainSheet.welcome89{width:min(94vw,558px);padding:6px 0}body.player89 .welcome89 #headline{font-size:32px}body.player89 .welcome89 #headline:after{font-size:10px}body.player89 .welcome89 #eyebrow{display:none}body.player89 .welcome89 #mainActions button{font-size:12px;padding:7px 3px}}

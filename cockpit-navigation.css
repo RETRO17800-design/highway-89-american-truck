@@ -1,0 +1,24 @@
+#cockpitNav{box-sizing:border-box;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:9px;align-items:start;margin-top:9px;padding:7px 0 0;border-top:1px solid #c6e3ef2a;max-width:257px;text-align:left}
+#cockpitNav[hidden]{display:none}
+.nav-arrow{width:32px;height:32px;border-radius:8px;background:#6bbdc21a;border:1px solid #9de1e74d;display:grid;place-items:center;color:#baf8fa;margin-top:1px}
+.nav-arrow svg{width:17px;height:17px;transform:rotate(var(--nav-bearing,0rad));transition:transform 120ms ease-out;fill:currentColor}
+.nav-arrow.nav-at-target svg{display:none}.nav-arrow.nav-at-target::after{content:"";width:9px;height:9px;border:2px solid #baf8fa;border-radius:50%}
+.nav-copy{min-width:0}.nav-meta{display:flex;justify-content:space-between;align-items:baseline;gap:5px}
+.nav-step{color:#b9d2d9;font-size:.68rem;font-weight:650;letter-spacing:.035em;text-transform:uppercase}
+.nav-range{color:#b7f8f3;font-size:.76rem;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nav-place{margin:1px 0;color:#f3fbfb;font-size:.89rem;font-weight:750;line-height:1.19;overflow-wrap:anywhere}
+.nav-instruction{margin:3px 0 0;color:#e1edf0;font-size:.78rem;line-height:1.24}
+#tankerEta[hidden]{display:none}
+#tankerEta{padding:5px 0 0;margin:4px 0 0;border-top:1px solid #c6e3ef2a;color:#d6f6be;font-weight:775;font-variant-numeric:tabular-nums}
+#airportStart{color:#cff9f7;border-color:#8bced7;background:#21434d}
+#airportStart:focus-visible{outline:2px solid #c6f5ef;outline-offset:2px}
+#regionalMap .atlas-next{margin:0 0 10px;padding:8px 10px;border:1px solid #80c9c78c;border-radius:6px;background:#193d44;}
+#regionalMap .atlas-next[hidden]{display:none}
+.atlas-next strong{display:block;color:#e9fffb}.atlas-next span{display:block;color:#bce7e4}
+@media(max-width:740px){
+ #cockpitNav{grid-template-columns:26px minmax(0,1fr);column-gap:5px;padding-top:6px;margin-top:6px}
+ .nav-arrow{width:24px;height:24px;border-radius:6px}.nav-arrow svg{width:13px;height:13px}
+ .nav-meta{flex-wrap:wrap;gap:1px 5px}.nav-step{font-size:.62rem}.nav-range{font-size:.71rem}
+ .nav-place{font-size:.78rem}.nav-instruction{font-size:.73rem}
+}
+@media(prefers-reduced-motion:reduce){.nav-arrow svg{transition:none}}

@@ -1,0 +1,1228 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Drive freight through mountain passes and city streets from the FreebyteStudio fleet garage."><title>Highway 89: American Truck</title>
+<link rel="stylesheet" href="career.css"><link rel="stylesheet" href="interface-glass.css?v=cockpit2"><link rel="stylesheet" href="cockpit-navigation.css?v=1"><link rel="stylesheet" href="run-debrief.css?v=1"><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#242b31;color:#fff;font-family:system-ui,sans-serif}canvas{width:100%;height:100%;display:block;position:absolute;inset:0}button{font:inherit;color:inherit;cursor:pointer;touch-action:none}.hud{position:absolute;inset:0;pointer-events:none}.card{background:#151919db;border:1px solid #fff3;box-shadow:0 10px 30px #0004;border-radius:13px;padding:12px 15px;backdrop-filter:blur(6px)}.top{position:absolute;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.brand{color:#ffc46f;font-size:14px;font-weight:850;letter-spacing:.13em}.route{font-size:15px;margin-top:4px}.tools{display:flex;gap:8px;pointer-events:auto}.tools button{min-width:46px}.tools button[aria-pressed=true]{border-color:#ffc46f;color:#ffc46f}.progress{height:4px;background:#fff2;margin-top:10px;border-radius:8px;overflow:hidden}.progress i{height:100%;display:block;background:#ffae50;width:0}.bottom{position:absolute;bottom:20px;left:20px;display:flex;align-items:center;gap:15px}.speed{font-size:34px;font-weight:850;line-height:1;min-width:62px;font-variant-numeric:tabular-nums}.small{color:#e1d6cb;font-size:13px}.status{font-size:15px;color:#fff}.overlay{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:#15191c49}.overlay[hidden]{display:none}.sheet{width:min(100%,530px);padding:clamp(18px,4vw,37px);background:linear-gradient(145deg,#141919f7,#26241deb);border:1px solid #ffca8a69;border-radius:20px;box-shadow:0 20px 80px #0008}.sheet h1{margin:11px 0;font-size:clamp(43px,8vw,75px);line-height:.94;letter-spacing:-.07em}.sheet p{line-height:1.55;color:#eee1d0}.main{background:#ffc16d;color:#1d150e;border:0;border-radius:9px;padding:13px 28px;font-weight:850;font-size:17px}.touch{display:none;position:absolute;left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom));justify-content:space-between;pointer-events:none}.touch div{display:flex;gap:8px}.touch button{pointer-events:auto;padding:10px;min-width:53px;min-height:53px;text-align:center}.notice{position:absolute;top:110px;left:50%;transform:translateX(-50%);text-align:center;background:#271710e8;border-radius:8px;padding:8px 15px;white-space:nowrap}.notice:empty{display:none}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:520px){.top{gap:2px}.tools{display:grid!important;grid-template-columns:repeat(2,auto)}.brand{font-size:12px}.route{max-width:128px}.notice{top:112px!important}}@media(pointer:coarse),(max-width:650px){.touch{display:flex}.bottom{bottom:82px;left:12px}.top{top:10px;left:10px;right:10px}.card{padding:8px 10px}.route{font-size:12px}.tools{gap:4px}.tools button{min-width:0;font-size:13px}.notice{top:80px}.sheet p{margin:12px 0}}
+#damage{color:#f5c293}.hazard{margin-top:7px;color:#ffcd83;font-size:12px;font-weight:750;letter-spacing:.04em}.hazard:empty{display:none}.incidents{position:absolute;inset:0;pointer-events:none;z-index:0}#impactFlash{background:radial-gradient(ellipse at 50% 47%,transparent 43%,#c82a15b0);opacity:0}#patrolFlash{background:radial-gradient(ellipse at 50% 54%,transparent 58%,#225aff95);opacity:0}#glassDamage{opacity:0;filter:drop-shadow(1px 1px 0 #1b262a7a)}.hud,.overlay{z-index:1}.condition-damaged{font-weight:760}
+.fuelbox{position:absolute;right:19px;bottom:20px;width:min(240px,49vw);pointer-events:auto}.fuelrow{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:14px;font-weight:750}.fuelrow span:first-child{display:flex;align-items:center;gap:6px}.fuelrow svg{width:15px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.fuelbox #fuelBar{background:#63ddb0;transition:background .2s}.fuelbox #fuelBar.low{background:#ff8a5d}.fuelbox .progress{margin:7px 0}.fuelbox .small{font-size:12px;color:#d8eee6}.fuelbox .fuelAlert{color:#ffb483}.flyBtn{background:#2a8272ea!important;border-color:#a1ffeab3!important;font-weight:800}.flyBtn[aria-pressed=true]{background:#f6a742!important;color:#1b180e!important;border-color:#ffe095!important}.refBtn.ready{background:#246a55;border-color:#9cfac7;color:#edfff6}.flightBadge{background:#173c34ed;color:#afffdb}.flightBadge:empty{display:none}@media(pointer:coarse),(max-width:650px){.fuelbox{bottom:82px;right:12px}.fuelrow{font-size:12px}}@media(max-width:710px){.tools{display:grid!important;grid-template-columns:repeat(3,auto)}.notice{top:103px!important}}@media(max-width:430px){.tools button{font-size:11px;padding:7px 5px}.tools{gap:3px}.fuelbox{max-width:44vw}}
+.lap{color:#dfd7bb;margin-top:5px;max-width:230px;font-size:12px}.lap:empty{display:none}.tools .sosBtn{color:#fff0df;border-color:#df956a}.tools .sosBtn.signal{background:#934a25}.tools .reverseBtn[aria-pressed=true]{background:#ffd18f;color:#352416}.fuelrow .cash{color:#f9d990}.fuelbox{width:min(270px,49vw)}@media(max-width:820px){.tools{display:grid!important;grid-template-columns:repeat(4,auto)}}@media(max-width:470px){.tools{grid-template-columns:repeat(3,auto);gap:3px}.lap{max-width:123px}.notice{top:129px!important}}
+.sheet .startActions{display:flex;flex-wrap:wrap;gap:10px}.skyStart{border:1px solid #85dbec88;border-radius:9px;background:#17485c;color:#daf8ff;padding:11px 17px;font-weight:800}.skyStart[hidden],.flightKeys[hidden]{display:none}.flightKeys{position:absolute;left:50%;bottom:max(74px,calc(env(safe-area-inset-bottom) + 69px));transform:translateX(-50%);display:flex;gap:5px}.flightKeys button{background:#173c48ed}.fuelbox .tank{margin:2px 0 4px;color:#cbf3eb;font-family:ui-monospace,monospace}.flightHud .speed{color:#afffdb}.flightHud .status{line-height:1.35}.notice{max-width:calc(100% - 24px);white-space:normal}.tools button:focus-visible,.flightKeys button:focus-visible{outline:2px solid #fff}
+@media(pointer:coarse),(max-width:650px){.flightHud .bottom,.flightHud .fuelbox{bottom:max(137px,calc(env(safe-area-inset-bottom) + 120px))}.flightHud .fuelbox{max-width:46vw}.flightHud .fuelrow{flex-wrap:wrap;column-gap:4px}.flightHud .fuelrow #altBadge:empty{display:none}.flightKeys button{white-space:nowrap;min-height:41px;padding:5px 10px}}
+
+.sheet{max-height:96dvh;overflow:auto}.startActions[hidden],.skyStart[hidden]{display:none!important}.flightNav{margin-top:7px;max-width:230px;font-size:12px;color:#b8f8ff;font-weight:700;line-height:1.38}.flightNav:empty{display:none}.gearBtn[aria-pressed=false]{color:#ffd283}.weatherfx{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0;background:linear-gradient(#233a54bd,#506e8191 56%,#59728647),repeating-linear-gradient(107deg,transparent 0px,transparent 12px,#bae4ff42 13px,#bceafa11 14px,transparent 16px,transparent 30px);background-size:100% 100%,78px 92px;animation:rain .28s linear infinite}.weatherfx[hidden]{display:none}@keyframes rain{to{background-position:0 0,-78px 92px}}@media(prefers-reduced-motion:reduce){.weatherfx{animation:none}}
+@media(max-width:470px){.top>.card{max-width:40vw}.flightNav{font-size:11px}.tools button{padding:7px 4px}.notice{top:155px!important}}
+.emsAction[hidden],#callActions[hidden],#dispatchHost[hidden]{display:none!important}.emsAction{background:#14554a!important;border-color:#82ebc1!important}.sirenBtn[aria-pressed=true]{background:#921f31;color:#fff!important;border-color:#ff9cae!important}.emsTag{color:#a1f2d0!important}.emsCall{color:#ffd097;font-weight:850}.tools .emsAction{font-weight:850}
+@media(max-width:500px){.ems-active .tools{grid-template-columns:repeat(3,auto)}.ems-active .tools #engineBrake,.ems-active .tools #reverse,.ems-active .tools #career{display:none}.ems-active .notice{top:155px!important}}
+.tools #verticalLand[hidden],#nextCall[hidden],#dispatchDetail[hidden],#landingCue[hidden]{display:none!important}.tools #verticalLand{background:#542315;color:#ffe4bc;border-color:#ffad6b}.tools #verticalLand[aria-pressed=true]{color:#21120d;background:#ffba63}.sheet #dispatchDetail{padding:.8em 1em;border:1px solid #84bad063;background:#0c2538;border-radius:9px;margin:.85em 0;font-size:14px;line-height:1.6;color:#e4f6f7}.landingCue{position:absolute;inset:auto auto 20% 50%;transform:translateX(-50%);z-index:2;pointer-events:none;color:#fff8e2;text-shadow:0 2px 8px #151b24;text-align:center;font-size:14px;font-weight:800}.landingCue span{display:inline-block;padding:.38em .85em;border-radius:.55em;background:#0c222ce0;border:1px solid #b5edcc9c}.emergency-flash{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 -20px 110px #ff8019ab;opacity:0}.overlay .small{line-height:1.55}
+@media(max-width:500px){.landingCue{bottom:27%;max-width:42vw}.landingCue span{font-size:12px}.flightHud .tools #engineBrake,.flightHud .tools #reverse{display:none}}
+.recovery-only[hidden]{display:none!important}.tools .recovery-only{background:#45351c;border-color:#e8b761;color:#ffdfa1}.tools .recovery-only[aria-pressed=true]{background:#fac271;color:#21170d}.tools .recovery-only:disabled{opacity:.66}.recovery-mode .tools #engineBrake,.recovery-mode .tools #career{display:none}.recovery-mode .flightNav{color:#ffd685}.recovery-mode .hud .hazard{color:#ffdd8a}
+@media(max-width:550px){.recovery-mode .tools #reverse,.recovery-mode .tools #verticalLand{display:none}.recovery-mode .tools #hoverToggle,.recovery-mode .tools #winchToggle{min-height:40px}}
+</style><style>
+.tools #oceanAction[hidden], .tools #wreckApproach[hidden]{display:none!important}
+.tools #roadster.boost-live{border-color:#ffa763;background:#653617;color:#fff0d3}
+@media(max-width:550px){.recovery-mode .tools #verticalLand:not([hidden]){display:inline-flex}}
+#oceanHost{position:absolute;left:14px;top:min(136px,22vh);width:min(310px,49vw);pointer-events:none}
+#oceanHost[hidden]{display:none}
+.ocean-brief{padding:10px 12px;border:1px solid #75bbc885;border-radius:10px;background:#102d39dc;color:#d8f7fd;font:600 12px/1.35 system-ui}
+.ocean-brief strong,.ocean-brief span{display:block}.ocean-brief strong{color:#f8d590;margin-bottom:3px}
+</style><link rel="stylesheet" href="regional-map.css?v=3"></head><body>
+<canvas id="road" aria-hidden="false" aria-label="American truck driving scene"></canvas><canvas id="view3d" aria-hidden="true" aria-label="3D American truck driving scene" hidden></canvas>
+<div class="weatherfx" id="weather" hidden></div><div class="emergency-flash" id="rocketGlow"></div><div class="incidents" id="patrolFlash"></div><div class="incidents" id="impactFlash"></div>
+<svg class="incidents" id="glassDamage" width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#e3ebeb" stroke-width=".073"><path d="M75 52 72 47 65 43 62 36 55 30 M72 47 77 44 82 38 90 33 M75 52 82 57 87 62 100 67 M75 52 72 57 66 60 61 69 M75 52 75 60 78 64 80 73 M75 52 80 48 86 47 91 44 M72 47 68 49 62 48 58 50 M77 44 78 40 76 35 74 32 M82 57 83 53 89 52 M72 57 71 62 67 68 M70 44 72 39 70 34"/></g></svg>
+<div class="hud"><div class="top"><div class="card"><div class="brand" id="hudBrand">HIGHWAY 89</div><div class="route" id="hudRoute">FREEBYTESTUDIO · TORONTO</div><div class="small" id="rendererLabel">Starting graphics…</div><div class="hazard" id="hazard"></div><div class="lap" id="challenge"></div><div class="flightNav" id="flightNav"></div><div class="progress" role="presentation"><i id="bar"></i></div>
+<div id="streetGuide" hidden><strong id="streetName"></strong><div><i id="streetLight" hidden></i><span id="streetStatus"></span></div><button type="button" id="districtMap" aria-label="Open downtown street map" title="Street map" hidden></button></div><section id="cockpitNav" aria-label="Current route guidance" hidden><div class="nav-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 1 17 16 10 12.5 3 16Z"/></svg></div><div class="nav-copy"><div class="nav-meta"><span class="nav-step"></span><span class="nav-range"></span></div><div class="nav-place"></div><div class="nav-instruction"></div></div></section>
+</div><div class="tools"><button class="card reverseBtn" id="reverse" aria-pressed="false" title="Shift reverse or drive (R)">Reverse</button><button class="card sosBtn" id="sos" title="Call air tanker (T)">SOS</button><button class="card flyBtn" id="fly" aria-pressed="false" title="Fly or land (F)">Fly</button><button class="card gearBtn" id="landingGear" title="Toggle landing gear (G)" aria-pressed="true">Gear down</button><button class="card" id="roadster" aria-pressed="false" title="Quick vertical takeoff, high speed, and higher fuel burn (I)">Roadster (I)</button><button class="card" id="oceanAction" hidden title="Hook or release the stranded van (P)">Hook tow (P)</button><button class="card recovery-only" id="wreckApproach" hidden title="Follow the recovery target and descend into hover (M)">Guide to wreck (M)</button><button class="card" id="verticalLand" title="Emergency vertical landing (V) · high fuel burn" aria-pressed="false" hidden>Vertical land</button><button class="card" id="hoverToggle" title="Toggle rotor hover (J)" aria-pressed="false" hidden>Hover</button><button class="card recovery-only" id="winchToggle" title="Lower or retrieve the rescue winch (Y)" aria-pressed="false" hidden>Winch</button><button class="card recovery-only" id="craneToggle" title="Clear rocks with the mounted crane (U)" hidden>Crane (U)</button><button class="card recovery-only" id="roverToggle" title="Send tracked recovery rover (O)" hidden>Deploy rover (O)</button><button class="card refBtn" id="refuel" title="Refuel (E)">Refuel</button><button class="card" id="camera" title="Change camera (C)">Camera</button><button class="card" id="sound" aria-pressed="false">Sound off</button><button class="card" id="engineBrake" aria-pressed="false" title="Engine brake (B)">Engine brake</button><button class="card emsAction sirenBtn" id="emsSiren" aria-pressed="false" title="Ambulance siren (H)" hidden>Siren</button><button class="card emsAction" id="patientAction" title="Patient pickup or handoff (P)" hidden>Load patient</button><button class="card" id="career" title="Career garage (K)">Garage</button><button class="card" id="optionsQuick" title="Display options" aria-label="Display options">⚙</button><button class="card" id="regionQuick" title="Regional map (L)">Map</button><button class="card" id="pause" title="Pause (Esc)">Pause</button></div></div>
+<dialog id="cityAtlas"><form method="dialog"><button>Close</button></form><h2>Downtown Toronto</h2><p>Follow University Ave north to the bridge or south to Highway 401. The white marker shows your truck.</p><div id="boroughMap"></div><footer id="districtStarts"><button id="towerStart">Drive from Tower Park</button><button id="queenStart">Drive from City Hall</button></footer></dialog><dialog id="regionalMap" aria-labelledby="atlasTitle"></dialog><div id="dispatchHost"></div><div id="recoveryHost"></div><div id="oceanHost" hidden></div><div class="landingCue" id="landingCue" hidden><span id="landingText"></span></div><div class="notice" id="notice" aria-live="polite"></div><div class="bottom card"><div><div class="speed" id="mph">0</div><div class="small" id="speedUnit">MPH</div></div><div class="status"><div id="distance">4.97 km to delivery</div><div class="small" id="cargo">Cargo 100%</div><div class="small" id="damage">Truck 100%</div><div class="small" id="power">GEAR 1 · 650 RPM</div></div></div>
+<div class="fuelbox card"><div class="fuelrow"><span><svg viewBox="0 0 18 19" aria-hidden="true"><path d="M2 17h10m-9 0V2h7v15M4.5 4h4v4h-4V4Zm5.5 6h2v3c0 2.4 3.5 2.4 3.5 0V6l-2-2"/></svg>Fuel <span id="fuelPct">100%</span></span><span id="altBadge" class="flightBadge"></span><span id="creditBalance" class="cash"></span></div><div class="progress" role="presentation"><i id="fuelBar"></i></div><div class="small tank" id="tankReadout">Reserve 1,000 / 1,000 L</div><div class="small" id="stationHint">Fuel station ahead</div><div class="small" id="creditNote">+10 points per km</div><p class="small" id="tankerEta" hidden></p></div>
+<div class="touch"><div><button class="card" data-key="a" aria-label="Steer left">◀</button><button class="card" data-key="d" aria-label="Steer right">▶</button></div><div class="flightKeys" id="flightKeys" hidden><button class="card" data-key="q">Climb</button><button class="card" data-key="z">Descend</button><button class="card" id="levelFlight">Level wings</button></div><div><button class="card" data-key="s" id="slowKey">Brake</button><button class="card" data-key="w" id="fastKey">Gas</button></div></div></div>
+<link rel="stylesheet" href="freight.css?v=yyz1"><script src="freight.js?v=freebyte29"></script>
+<link rel="stylesheet" href="plazas.css?v=fb1">
+<dialog id="shops89"><form method="dialog"><button aria-label="Close">×</button></form><small id="shopBrand">FREEBYTESTUDIO</small><h2 id="shopTitle"></h2><p id="shopInfo"></p><div id="shopItems"></div><p id="shopStatus" role="status"></p></dialog>
+<button id="order89" hidden></button>
+<dialog id="board"><form method="dialog"><button aria-label="Close freight contracts">×</button></form><div class="brand">FREEBYTESTUDIO</div><h2>Freight dispatch</h2><p>Stay parked to load. Follow the teal line and stop in each marked bay.</p><div id="listings"></div></dialog>
+<div class="overlay" id="overlay"><section class="sheet" id="mainSheet"><div class="brand" id="eyebrow">FREEBYTESTUDIO · TORONTO</div><h1 id="headline">Highway 89</h1><p id="blurb">Pick a freight job or explore the highway.</p><dl id="runDebrief" aria-label="Run results" hidden></dl><div class="startActions" id="mainActions"><button class="main" id="start">Free drive</button><button id="jobs" class="skyStart">Freight jobs</button><button id="hq89" class="skyStart">Company HQ</button><button id="plazas89" class="skyStart">Drive-throughs</button><button class="skyStart" id="yyz">Toronto YYZ · Freebyte Jet</button><button class="skyStart" id="hwy401">Valley junction</button><button class="skyStart" id="downtown401">Downtown Toronto</button><button class="skyStart" id="newyork">404 · New York</button><button class="skyStart" id="london">406 · London</button><button id="home89" hidden>Main menu</button><button class="skyStart" id="continueRoad" hidden>Continue driving</button><button class="skyStart" id="airportStart">Airport</button><button class="skyStart" id="skyStart">Sky Cruise</button><button class="skyStart" id="menuGarage">Garage</button><button class="skyStart" id="optionsMenu">Options</button><button class="skyStart" id="regionMenu">Regional map (L)</button></div><details id="help89"><summary>Driving controls</summary><p class="small">W / S to accelerate and brake. A / D to steer. R for reverse. B for engine brake. P for a nearby shop or office. K for upgrades. C changes the camera. L opens the map. Escape pauses.</p></details></section><div id="recoveryGarage" hidden></div></div>
+<dialog id="viewOptions" class="options-panel" aria-labelledby="viewOptionsTitle">
+<h2 id="viewOptionsTitle">Display options</h2><p>Choose how the game menus and controls look.</p>
+<fieldset><legend>Interface style</legend>
+<label><input type="radio" name="panelStyle" id="panelGlass" checked> Frosted glass</label>
+<label><input type="radio" name="panelStyle" id="panelSolid"> Solid panels</label>
+</fieldset>
+<form method="dialog"><button>Done</button></form>
+</dialog>
+<link rel="stylesheet" href="play.css"><script src="horizon.js"></script><script src="pad.js?v=freebyte29"></script><script>window.HighwayRunways=[
+ {id:"mesa",name:"Red Mesa City Hospital",x:300,from:3900,to:6090,half:65,medical:true},
+ {id:"summit",name:"Summit Crown Medical Center",x:455,from:16600,to:19150,half:70,medical:true},
+ {id:"cityWest",name:"Canyonview Medical Center",x:-460,from:6100,to:7950,half:61,medical:true},
+ {id:"cityGeneral",name:"Desert Valley General",x:505,from:6300,to:8200,half:64,medical:true},
+ {id:"cityIncident",name:"Mesa Highway incident",x:-245,from:2400,to:4250,half:55,incident:true},
+ {id:"cityCanal",name:"Canal District incident",x:-575,from:2600,to:4470,half:54,incident:true},
+ {id:"cityIndustrial",name:"East Freight District incident",x:640,from:2700,to:4510,half:58,incident:true},
+ {id:"mountainIncident",name:"Summit Ridge incident",x:-280,from:14700,to:16800,half:62,incident:true},
+ {id:"cityBase",name:"Red Mesa 922 Center",x:200,from:180,to:2030,half:62,base:true},
+ {id:"mountainBase",name:"High Ridge 922 Center",x:355,from:11700,to:14150,half:68,base:true},
+ {id:"airTanker",name:"Red Mesa Regional Airport",x:875,from:-6100,to:-3500,half:75,tanker:true}
+];</script><script src="career.js?v=freebyte29"></script><script src="downtown.js?v=freebyte29"></script><script src="routes.js?v=freebyte29"></script><script src="mountain.js?v=freebyte29"></script><script src="flight.js?v=401a"></script><script src="incidents.js?v=freebyte29"></script><script src="hospital-roads.js?v=airport1"></script><script src="highway-continuity.js?v=401a"></script><script src="ocean-bridge.js?v=freebyte29"></script><script src="regional-map.js?v=freebyte29"></script><script src="plazas.js?v=fb1"></script><script src="city-scene.js?v=freebyte29"></script><script src="offline.js"></script><script src="renderer.js?v=freebyte29"></script><script src="cockpit-navigation.js?v=1"></script><script src="road-dynamics.js?v=2"></script><script src="cockpit-controls.js?v=1"></script>
+<script>
+'use strict';
+const $=x=>document.getElementById(x), canvas=$('road'),ctx=canvas.getContext('2d',{alpha:false});
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), lerp=(a,b,t)=>a+(b-a)*t, TAU=2*Math.PI;
+let W,H,hs,sky,land,cam=0,elapsed=0,started=false,paused=false,done=false,notice='',noticeFor=0,sfx=false,audio,engine,body,gearGain,master,filter,noise,bypassed=false,soundChoice=false;
+let brakePressure=0, brakeHeld=false, retarder=false, rpm=650, gear=1, shiftFor=0, yaw=0, yawRel=0, airHeading=0, airBank=0, leveling=false, gasAmount=0;
+let render3d=null;const canvas3d=$('view3d'), terrainGrade=window.TruckGrade||(()=>0);
+const keys=H89.inputs(), seg=58, finish=16300, lane=12, shoulder=5, roadWidth=24;
+const colors=['#d1dedf','#9b321b','#ebbc6a','#32476b','#c3b9a9','#5b6e59','#9aafbd'];
+const mountain=window.HighwayMountain, flightSystem=window.HighwayFlight(finish,{grade:terrainGrade});
+Plazas.init(track,terrainGrade);
+const runways=window.HighwayRunways;
+const hospitalRoads=window.HighwayHospitalRoads?.(track,terrainGrade,runways);
+const highway=window.HighwayContinuity(track,terrainGrade);
+window.HighwayContinuityData=highway;
+const ocean=window.HighwayOceanBridge?.({host:$('oceanHost'),track,grade:terrainGrade,notify:inform});
+window.HighwayOcean=ocean;
+const bridgeRun=()=>mode==='bridge';
+window.HighwayRoadNetwork={...hospitalRoads,roads:[...hospitalRoads.roads,...highway.roads,...(ocean?.roads??[])]};
+const lowerRoad=highway.bounds.minZ,upperRoad=highway.bounds.maxZ,deliveryBay=highway.contract;
+const roadGoal={...deliveryBay,ground:true,name:deliveryBay.label,from:deliveryBay.z-15,to:deliveryBay.z+15,half:10};
+let contract=null;
+const board89=window.FreightBoard;
+board89.jobs.forEach((job,i)=>{
+ const btn=document.createElement('button');
+ btn.innerHTML='<b>'+job.title+'</b><strong>+'+job.bonus+' pts</strong><span>'+job.detail+'</span>';
+ btn.onclick=()=>{$('board').close();begin(job.storm?'storm':'freight',{job:i})};
+ btn.dataset.job=i;$('listings').append(btn);
+});
+$('jobs').onclick=()=>{
+ const won=career.state().completed;
+ Array.from($('listings').children).forEach((b,i)=>{b.classList.toggle('won',!!(won&(1<<i)))});
+ keys.clear();$('board').showModal();
+};
+$('home89').onclick=()=>location.reload();
+function menu89(){
+ const home=!started&&!pendingCall;
+ $('mainSheet').classList.toggle('welcome89',home);
+ $('home89').hidden=!started;
+ $('jobs').hidden=paused;
+}
+let roadCruise=false,airportWaypoint=false,airportDeparture=false,groundCourse=null,runSetup=null,runHits=0;
+let pavement=null,roadGroundY=null,roadRouteCache=null;
+const roadDynamics=window.HighwayRoadDynamics;
+const career=window.HighwayCareer?.()??{mods:()=>({brakes:1,tires:1,wings:1}),payout:()=>0,open:()=>false};
+const airportAt=(X,s)=>runways.find(a=>s>=a.from&&s<=a.to&&Math.abs(X-a.x)<=a.half);
+let flight=flightSystem.state(6,0),jetGain,driveDir=1,trailerYaw=0,backup,backupGain,jackWarn=0;
+const skyLoop=upperRoad,maxFlightSpeed=1000/1.609344,worldEdge=Routes89.step+3200;
+const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+const approachHeading=d=>d===-1?Math.PI:0;
+const posMove=(a,b,t)=>wrap(a+wrap(b-a)*t);
+const ftKm=3280.839895;
+const compass=a=>['N','NE','E','SE','S','SW','W','NW'][(Math.round(wrap(a)*4/Math.PI)+8)%8];
+let freeFlight=false,wing=0,distanceFt=0,mode="freight",desiredGear=true,gearExtended=1,takeoffRun=null,jetThrottle=.35,approach=null,rollout=false,airDelivery=false,medLoaded=false,medDeadline=Infinity,storm=0,careerOpen=false,mods=career.mods();
+let ems=null,pendingCall=null,emsSiren=false,emsTone=null,emsGain=null,patientProcedure=null,handlingPenalty=0;
+let emergency=null, touchdown=0, touchdownForce=0,touchdownLabel="";
+for(const r of runways){
+ if(r.incident){r.pickupZ=r.from+410;r.pickupX=r.x;}
+ if(r.medical){r.handoffZ=r.from+410;r.handoffX=r.x;}
+}
+const field=id=>runways.find(r=>r.id===id);
+const pointZ=r=>r.pickupZ??r.handoffZ??r.from+410;
+const fieldRange=r=>Math.hypot(track(z)+x-r.x,Math.max(r.from-z,z-r.to,0))<=6500;
+const nearMissionSpot=r=>Math.hypot(track(z)+x-r.x,z-pointZ(r))<173;
+function roadEntrance(r){return r?hospitalRoads?.entrance(r.id)??null:null;}
+function nearRoadEntrance(r){
+ const gate=roadEntrance(r);
+ return !!gate&&Math.hypot(track(z)+x-gate.x,z-gate.z)<(gate.radius??55);
+}
+function groundDestination(r){
+ const gate=roadEntrance(r);
+ return gate?{...gate,name:gate.label,from:gate.z-20,to:gate.z+20,half:20}:null;
+}
+function chooseApproach(r){
+ const dir=z<(r.from+r.to)*.5?1:-1;
+ const threshold=dir>0?r.from:r.to, progress=dir*(z-threshold);
+ const lateral=Math.abs(track(z)+x-r.x);
+ return {...r,dir,threshold,gate:threshold-dir*925,phase:progress>185||lateral>Math.max(650,-progress*1.1)?'intercept':'final'};
+}
+const ambulance=()=>mode==='ambulance'&&ems!==null;
+const recovery=()=>mode==='recovery';
+const recoverySystem=window.HighwayRecovery?.($('recoveryHost'),inform,track,terrainGrade,hospitalRoads);
+window.HighwayRecoverySites=recoverySystem?.missions?.flatMap(m=>m.stages.map(s=>s.target))??[];
+let rotor=0,hover=null,recoveryScene=null,recoveryMission=null,ledgeTouch=null,ledgeAssist=null,roadster=false,roadsterLaunch=0,wreckApproach=null;
+const tankerAirport=field("airTanker");
+const activeRunway=()=>ambulance()?(medLoaded?field(ems.hospital):field(ems.incident)):mode==="rescue"&&!medLoaded?runways[0]:(mode==="explore"||freeFlight)&&(airportWaypoint||Math.hypot(track(z)+x-tankerAirport.x,Math.max(tankerAirport.from-z,z-tankerAirport.to,0))<=6500)?tankerAirport:runways[1];
+const dispatch=window.HighwayDispatch?.($('dispatchHost'),track);
+const auxButtons=()=>["newyork","london","yyz","hwy401","downtown401","airportStart","skyStart","hq89","plazas89","regionMenu","menuGarage"].map($);
+const incidentSystem=window.TruckIncidents(colors,track,terrainGrade);let lastIncident=incidentSystem.snapshot(0),patrolAud,patrolAmp,patrolMode='';
+let car=[],speed=0,z=0,x=6,steer=0,hit=0,integrity=100,sideWarn=0;
+function reset(){contract=null;ocean?.reset();patientProcedure=null;handlingPenalty=0;roadCruise=false;airportWaypoint=false;airportDeparture=false;groundCourse=null;runHits=0;$('runDebrief').hidden=true;$('continueRoad').hidden=true;speed=0;z=0;x=6;steer=0;hit=0;integrity=100;elapsed=0;done=false;paused=false;noticeFor=0;sideWarn=0;keys.clear();brakePressure=0;brakeHeld=false;retarder=false;$('engineBrake').setAttribute('aria-pressed','false');rpm=650;gear=1;shiftFor=0;gasAmount=0;pavement=null;roadGroundY=null;roadRouteCache=null;yawRel=airHeading=airBank=0;leveling=false;yaw=Math.atan((track(4)-track(-4))/8);
+ driveDir=1;trailerYaw=yaw;jackWarn=0;wing=distanceFt=0;desiredGear=true;gearExtended=1;takeoffRun=null;jetThrottle=.35;approach=null;rollout=false;airDelivery=false;medLoaded=false;medDeadline=Infinity;storm=0;emsSiren=false;emergency=null;rotor=0;hover=null;recoveryScene=null;recoveryMission=null;ledgeTouch=null;ledgeAssist=null;roadster=false;roadsterLaunch=0;wreckApproach=null;recoverySystem?.reset();touchdown=touchdownForce=0;touchdownLabel='';flightSystem.reset();flight=flightSystem.state(x,z,track(z)+x);
+ incidentSystem.reset(); lastIncident=incidentSystem.snapshot(0); car=lastIncident.car; patrolMode='';}
+reset();
+function resize(){const d=H89.resolution();W=innerWidth;H=innerHeight;canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);canvas3d.width=Math.round(W*Math.min(d,2));canvas3d.height=Math.round(H*Math.min(d,2));ctx.setTransform(d,0,0,d,0,0);hs=H*.425;
+ sky=ctx.createLinearGradient(0,0,0,hs+50);sky.addColorStop(0,'#477caa');sky.addColorStop(.58,'#87b7ce');sky.addColorStop(1,'#ffd3a2');
+ land=ctx.createLinearGradient(0,hs,0,H);land.addColorStop(0,'#d6a179');land.addColorStop(.45,'#bd7652');land.addColorStop(1,'#9c603f');}
+addEventListener('resize',resize);resize();
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+function poly(c,...p){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);ctx.closePath();ctx.fill()}
+function ellipse(c,x,y,a,b){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,a,b,0,0,TAU);ctx.fill()}
+function rand(i){let v=Math.sin(i*127.1+14.7)*43758.5453;return v-Math.floor(v);}
+function originalTrack(s){return 86*Math.sin(s/510)+52*Math.sin(s/280)+13*Math.sin(s/112)+mountain.bend(s);}
+function track(s){return City401.profile(s,originalTrack,0);}
+try {
+ if(window.TruckWebGL){render3d=window.TruckWebGL(canvas3d,track,colors);canvas.hidden=true;canvas.setAttribute('aria-hidden','true');canvas3d.hidden=false;canvas3d.setAttribute('aria-hidden','false');$('rendererLabel').textContent=render3d.mode;}
+ else throw Error('Renderer could not load');
+} catch(e) { bypassed=true;$('rendererLabel').textContent='COMPATIBILITY GRAPHICS';console.warn('WebGL fallback:',e.message); }
+function project(d,l=0){const focal=Math.max(H*.95,W*.48),pd=focal/d;
+ const heading=track(z+1)-track(z), compensation=heading*d/(1+d/560);
+ return {x:W*.5+pd*(track(z+d)-track(z)-compensation-x+l),y:hs+14*pd,p:pd};}
+function mountains(){
+ rect(0,0,W,H,sky);const sunX=W*.77,sunY=H*.20;const gl=ctx.createRadialGradient(sunX,sunY,2,sunX,sunY,H*.17);
+ gl.addColorStop(0,'#fff5d4');gl.addColorStop(.27,'#ffe9b594');gl.addColorStop(1,'#ffe1a600');rect(sunX-H*.17,sunY-H*.17,H*.34,H*.34,gl);
+ ellipse('#fff1cd',sunX,sunY,H*.028,H*.028);for(let i=0;i<9;i++){const cx=((W*rand(i+21)-z*.028)%W+W)%W,cy=H*(.085+rand(i+77)*.20);ellipse('#ffecdd38',cx,cy,30+95*rand(i+1),2+4*rand(i+18));}
+ for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(0,hs+15);const stride=Math.max(24,W/31);
+ for(let i=-3;i<36;i++){const j=i+Math.floor(z*(k+1)/(stride*44));const px=i*stride-(z*(k+1)/44)%stride;
+ let ht=(k===0?42:66)*(rand(j+100*k)+.23)*H/680;
+ if(k===2)ht*=Math.abs(Math.cos(px/W*Math.PI))+.08;
+ ctx.lineTo(px,hs-ht+7*k);if(k>0){ctx.lineTo(px+stride*.38,hs-ht+7*k);ctx.lineTo(px+stride*.63,hs-ht*.39+7*k);}}
+ ctx.lineTo(W,hs+17);ctx.closePath();ctx.fillStyle=['#ad8e8b','#b17d67','#ae7353'][k];ctx.fill();}
+ rect(0,hs+10,W,H-hs-10,land);}
+function strip(a,b,l,r,c,bl=l,br=r){poly(c,a.x+l*a.p,a.y,a.x+r*a.p,a.y,b.x+br*b.p,b.y,b.x+bl*b.p,b.y);}
+function cactus(px,py,p,seed){const h=(6+rand(seed)*8)*p,w=Math.max(1,h*.12);if(h<1)return;
+ rect(px-w*.45,py-h,w,h,'#355045');rect(px-w*.85,py-h*.56,w*2.6,Math.max(1,h*.10),'#3d6652');
+ rect(px-w*1.12,py-h*.74,w*.63,h*.27,'#3d6652');rect(px+w*1.25,py-h*.82,w*.63,h*.35,'#355045');}
+function rock(px,py,p,seed){const h=(3+rand(seed+5)*13)*p,w=h*(.85+rand(seed+34)*.72);if(h<1)return;
+ poly('#6b463878',px-w,py+1,px+w*1.4,py+1,px+w,py-h*.31,px-w*.55,py-h*.35);
+ poly('#aa5c3f',px-w,py,px-w*.57,py-h*.68,px-w*.26,py-h,px+w*.48,py-h*.91,px+w*.72,py-h*.62,px+w,py);
+ poly('#ca8960',px-w*.28,py-h,px+w*.48,py-h*.91,px+w*.61,py-h*.62,px-w*.57,py-h*.68);
+ poly('#864a3c',px-w*.65,py-h*.36,px+w*.7,py-h*.33,px+w*.73,py-h*.22,px-w*.75,py-h*.16);}
+function sign(o,word,blue=false){const p=o.p,w=p*(blue?12:14),h=p*6;if(p<.16)return;
+ rect(o.x-w*.27,o.y-h*1.1,p*.34,h*1.15,'#a59b85');rect(o.x+w*.26,o.y-h*1.1,p*.34,h*1.15,'#a59b85');
+ rect(o.x-w*.5,o.y-h*2,w,h,blue?'#285275':'#305e45');ctx.strokeStyle='#eeefe0';ctx.lineWidth=Math.max(.45,p*.15);ctx.strokeRect(o.x-w*.46,o.y-h*1.93,w*.92,h*.86);
+ if(p>.43){ctx.font='bold '+Math.max(5,p*1.95)+'px system-ui';ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(word,o.x,o.y-h*1.4);}}
+function drawCar(t,d){if(d<9||d>2000)return;let o=project(d,t.x),p=o.p;
+ if(p<.06||o.x<-150||o.x>W+150)return;
+ const w=(t.truck?8.6:6.1)*p,h=(t.truck?10:4.5)*p, px=o.x,py=o.y;
+ ellipse('#22191d72',px,py,w*.64,w*.22);
+ rect(px-w*.48,py-h*.43,w*.23,h*.46,'#252426');rect(px+w*.25,py-h*.43,w*.23,h*.46,'#252426');
+ if(t.truck){rect(px-w*.52,py-h,w*1.04,h*.81,t.color);rect(px-w*.47,py-h*.92,w*.94,h*.05,'#fff7eb');}
+ else {poly(t.color,px-w*.51,py-h*.17,px-w*.52,py-h*.55,px-w*.25,py-h*.94,px+w*.25,py-h*.94,px+w*.52,py-h*.55,px+w*.51,py-h*.17);
+ poly('#3b5361',px-w*.31,py-h*.58,px-w*.19,py-h*.87,px+w*.19,py-h*.87,px+w*.31,py-h*.58);}
+ rect(px-w*.46,py-h*.45,w*.18,h*.14,t.dir>0?'#ff4b3b':'#ffffd0');rect(px+w*.28,py-h*.45,w*.18,h*.14,t.dir>0?'#ff4b3b':'#ffffd0');
+ rect(px-w*.48,py-h*.18,w*.96,h*.08,'#262a2b');}
+function world(){
+ mountains();const zz=Math.floor(z/seg)*seg,near=cam?17:22,far=4100;
+ let idx=car.filter(t=>t.z>z+near&&t.z<z+far).sort((a,b)=>b.z-a.z),cursor=0;
+ for(let i=Math.floor((z+far-zz)/seg);i>=0;i--){let raw=zz+i*seg-z,next=raw+seg,d=Math.max(near,raw);if(next<=near)continue;
+ const a=project(d),b=project(next),id=Math.floor((z+d)/seg);
+ if(a.y>H+H*.4)continue;
+ const s=z+d,t=z+next,w=mountain.width(s),w1=mountain.width(t),style=highway.highwayInfo(s);
+ const sea=ocean?.layout&&s>=ocean.layout.waterFrom&&s<=ocean.layout.waterTo;
+ rect(0,b.y,W,a.y-b.y+.8,sea?(id%2?'#416f87':'#3d6982'):id%2?'#ab8268':'#a98167');
+ const side=style.shoulder==='paved'||sea?'#62666a':'#af9579';
+ strip(a,b,-w-3, w+3,side,-w1-3,w1+3);
+ strip(a,b,-w,w,id%2?'#42434a':'#414249',-w1,w1);
+ strip(a,b,-w+.40,-w+.73,'#e8e1d4',-w1+.40,-w1+.73);strip(a,b,w-.73,w-.40,'#e8e1d4',w1-.73,w1-.40);
+ if(style.marking==='double'||id%2===0){strip(a,b,-.43,-.16,'#f3be55');strip(a,b,.16,.43,'#f3be55');}
+ if(sea){
+  for(const k of [-1,1]){const edge=k*(w+2.7),farEdge=k*(w1+2.7);poly('#829aa3',a.x+edge*a.p,a.y,a.x+edge*a.p,a.y-a.p*2.5,b.x+farEdge*b.p,b.y-b.p*2.5,b.x+farEdge*b.p,b.y);}
+ }
+ for(let j=0;j<(sea?0:3);j++){const dr=raw+seg*(.1+rand(id*9+j)*.8);if(dr<=near)continue;
+ const off=(32+rand(id*17+j)*117)*(j%2?1:-1),o=project(dr,off);
+ if(o.x>-200&&o.x<W+200){if((id+j)%3===0)cactus(o.x,o.y,o.p,id+j);else rock(o.x,o.y,o.p,id+j);}}
+ if(id%7===0&&raw>near){let o=project(raw,16);rect(o.x-o.p*.15,o.y-o.p*3,o.p*.30,o.p*3,'#7d6855');rect(o.x-o.p*.19,o.y-o.p*3,o.p*.39,o.p*.45,'#f5eee1');}
+ while(cursor<idx.length&&idx[cursor].z-z>=d){drawCar(idx[cursor],idx[cursor].z-z);cursor++;}
+ for(const [s,label,b] of [[770,'89',true],[6900,'FREIGHT',false],[finish,'DELIVERY',false]])if(s-z>=d&&s-z<next)sign(project(s-z,21),label,b);
+ }
+}
+function truck(){
+ const sc=clamp(Math.min(W/880,H/580),.53,1.7), px=W*.5+steer*15, py=H*.91-Math.min(H*.16,flight.alt*.70)+(Math.sin(elapsed*19)*.65+(Math.abs(x)>12?Math.sin(elapsed*41)*2:0))*clamp(speed/70,0,1.8);
+ ctx.save();ctx.translate(px,py);ctx.scale(sc,sc);ctx.rotate(steer*.023);
+ if(rotor>.06){const tilt=Math.sin(elapsed*37)*5;rect(-2,-231,4,12,'#9aabb0');poly('#9cb2b9',-111*rotor,-233+tilt,104*rotor,-235-tilt,110*rotor,-232-tilt,-108*rotor,-230+tilt);}
+ if(wing>.015)for(const s of [-1,1]){const tip=69+153*wing;poly('#142c38',s*52,-125,s*tip,-101,s*tip,-84,s*52,-83);poly('#56a3b0',s*53,-123,s*tip,-101,s*tip,-95,s*53,-99);ellipse(s<0?'#ff514c':'#50ffac',s*tip,-92,4,3);}
+ ellipse('#16131a88',0,-5,91,17);
+ rect(-59,-209,118,90,'#5e251c');rect(-62,-207,5,96,'#be603a');rect(58,-207,6,96,'#d99862');
+ poly('#a34e32',-62,-207,-46,-224,46,-224,64,-207);
+ const chrome=ctx.createLinearGradient(-67,0,71,0);chrome.addColorStop(0,'#636774');chrome.addColorStop(.13,'#dadddb');chrome.addColorStop(.28,'#a1aaaf');chrome.addColorStop(.55,'#e6e2d5');chrome.addColorStop(.92,'#9299a5');chrome.addColorStop(1,'#565762');
+ rect(-72,-181,6,68,chrome);rect(66,-181,6,68,chrome);rect(-75,-185,9,6,'#33353a');rect(66,-185,9,6,'#33353a');
+ rect(-72,-37,25,35,'#222328');rect(47,-37,25,35,'#222328');rect(-74,-9,28,5,'#17171a');rect(46,-9,28,5,'#17171a');
+ const door=ctx.createLinearGradient(0,-208,0,-25);door.addColorStop(0,'#d8d2c2');door.addColorStop(.52,'#a59f96');door.addColorStop(1,'#817a73');
+ rect(-61,-202,122,170,'#363337');rect(-56,-197,112,158,door);
+ for(let j=0;j<34;j++){rect(-55,-196+j*4.6,110,1,'#463f4126');rect(-54,-195+j*4.6,108,.65,'#fffffb25');}
+ rect(-59,-200,4,166,chrome);rect(55,-200,4,166,chrome);rect(-2,-197,3,160,'#514a46');
+ rect(-27,-190,2.5,147,'#e3e1d0');rect(26,-190,2.5,147,'#dfd9cd');rect(-37,-60,20,4,'#444141');rect(18,-60,20,4,'#444141');
+ for(let i=0;i<3;i++)for(let s of [-1,1]){rect(50*s-2,-181+i*59,4,7,'#343034');}
+ for(let i=0;i<5;i++)ellipse('#ff9656',(i-2)*23,-201,2.7,1.7);
+ ctx.textAlign='center';ctx.font='900 16px system-ui';ctx.fillStyle='#563526';ctx.fillText('RED MESA',0,-131);ctx.font='700 8px system-ui';ctx.fillText('F R E I G H T',0,-117);
+ rect(-63,-33,126,15,chrome);
+ for(let i=0;i<12;i++)rect(-61+i*10,-31,8,3,i%2?'#eee4d2':'#c94b36');
+ for(const s of [-1,1]){ellipse('#492221',s*49,-21,7,4);ellipse(keys.has('s')||keys.has('arrowdown')?'#ff5b43':'#dc392b',s*49,-21,5,2.8);}
+ rect(-13,-16,26,8,'#423e3e');rect(-9,-15,18,6,'#dfcfb5');ctx.fillStyle='#362e2a';ctx.font='bold 5px monospace';ctx.fillText('AZ 089',0,-10.5);
+ ctx.restore();}
+function cockpit(){
+ const py=H*.81,q=H*.19;
+ poly('#22242a',0,py,W*.21,py-q*.23,W*.79,py-q*.23,W,py,W,H,0,H);
+ poly('#792e20',0,py+8,W*.26,py-q*.12,W*.74,py-q*.12,W,py+8,W,py+22,0,py+22);
+ poly('#17181c',0,0,W*.02,0,W*.17,py,W*.125,py,0,H*.12);
+ poly('#17181c',W,0,W*.98,0,W*.83,py,W*.877,py,W,H*.12);
+ let r=Math.min(W*.18,H*.16),sx=W*.5,sy=H*.955;
+ ellipse('#17171a',sx,sy,r*1.02,r*.68);
+ ctx.save();ctx.translate(sx,sy);ctx.rotate(steer*.63);ctx.lineWidth=r*.13;ctx.strokeStyle='#544943';ctx.beginPath();ctx.ellipse(0,0,r,r*.66,0,0,TAU);ctx.stroke();
+ ctx.strokeStyle='#3f3631';ctx.beginPath();ctx.moveTo(-r*.9,-r*.3);ctx.lineTo(0,0);ctx.lineTo(r*.9,-r*.3);ctx.moveTo(0,0);ctx.lineTo(0,r*.65);ctx.stroke();ellipse('#804331',0,0,r*.29,r*.21);ctx.restore();
+ for(let i=0;i<2;i++){const gx=sx+(i?1:-1)*r*.53,gy=py+q*.13,g=r*.22;
+ ellipse('#827061',gx,gy,g,g*.77);ellipse('#161c21',gx,gy,g*.86,g*.66);
+ const angle=-Math.PI*.8+(speed/78)*Math.PI*1.58;ctx.strokeStyle='#ff8658';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(gx+Math.cos(angle)*g*.65,gy+Math.sin(angle)*g*.5);ctx.stroke();}}
+function inform(s){notice=s;noticeFor=2.2}
+function createAudio(){
+ if(audio)return true;
+ const A=window.AudioContext||window.webkitAudioContext;
+ if(!A){$('sound').textContent='No audio';return false}
+ try{
+  audio=new A();master=audio.createGain();master.gain.value=0;master.connect(audio.destination);
+  const comp=audio.createDynamicsCompressor();comp.threshold.value=-17;comp.ratio.value=3;comp.connect(master);
+  filter=audio.createBiquadFilter();filter.type='lowpass';filter.frequency.value=140;filter.Q.value=.58;filter.connect(comp);
+  engine=audio.createOscillator();body=audio.createOscillator();engine.type='sawtooth';body.type='triangle';
+  engine.frequency.value=35;body.frequency.value=18;gearGain=audio.createGain();gearGain.gain.value=.17;
+  engine.connect(gearGain).connect(filter);body.connect(filter);engine.start();body.start();
+  noise=audio.createBuffer(1,Math.floor(audio.sampleRate*1.2),audio.sampleRate);const data=noise.getChannelData(0);let prev=0;
+  for(let i=0;i<data.length;i++){const v=Math.random()*2-1;prev=prev*.59+v*.41;data[i]=v*.6+prev*.45;}
+  master.mixer=comp;
+  const jet=audio.createBufferSource(),jetFilter=audio.createBiquadFilter();
+  jet.buffer=noise;jet.loop=true;jetFilter.type='lowpass';jetFilter.frequency.value=590;
+  jetGain=audio.createGain();jetGain.gain.value=0;jet.connect(jetFilter).connect(jetGain).connect(comp);jet.start();
+  backup=audio.createOscillator();backup.type='triangle';backup.frequency.value=850;backupGain=audio.createGain();backupGain.gain.value=0;backup.connect(backupGain).connect(comp);backup.start();
+  patrolAud=audio.createOscillator();patrolAud.type='triangle';patrolAud.frequency.value=520;
+  patrolAmp=audio.createGain();patrolAmp.gain.value=0;
+  const band=audio.createBiquadFilter();band.type='lowpass';band.frequency.value=1200;
+  patrolAud.connect(band).connect(patrolAmp).connect(comp);patrolAud.start();
+  emsTone=audio.createOscillator();emsTone.type='triangle';emsTone.frequency.value=830;
+  emsGain=audio.createGain();emsGain.gain.value=0;emsTone.connect(emsGain).connect(comp);emsTone.start();
+ }catch(_){audio=null;$('sound').textContent='No audio';return false;}
+ return true;
+}
+function soundState(on){
+ if(on&&!createAudio())return;
+ sfx=on;if(audio&&on)audio.resume().catch(()=>{});
+ $('sound').setAttribute('aria-pressed',String(on));$('sound').textContent=on?'Sound on':'Sound off';
+}
+function burst(strength,duration,pitch){
+ if(!sfx||!audio)return;const time=audio.currentTime,src=audio.createBufferSource(), bp=audio.createBiquadFilter(), g=audio.createGain();
+ src.buffer=noise;bp.type='bandpass';bp.frequency.value=pitch;bp.Q.value=.61;
+ g.gain.setValueAtTime(.0001,time);g.gain.exponentialRampToValueAtTime(strength,time+.038);
+ g.gain.exponentialRampToValueAtTime(.0001,time+duration);src.connect(bp).connect(g).connect(master.mixer);
+ src.start(time,Math.max(0,(noise.duration-duration)*Math.random()),duration);
+}
+function audioOn(){soundChoice=true;soundState(!sfx);}
+function toggleRetarder(){if(!started||paused||done)return;retarder=!retarder;$('engineBrake').setAttribute('aria-pressed',String(retarder));inform(retarder?'Engine brake ON':'Engine brake OFF');}
+function switchGear(){
+ if(!started||paused||done||careerOpen)return;
+ if(!flight.active&&flight.alt<3){inform('Landing gear stays down on the ground');return;}
+ if(flight.alt<16&&desiredGear){inform('Climb before retracting the gear');return;}
+ desiredGear=!desiredGear;inform(desiredGear?'Lowering landing gear':'Retracting landing gear');
+}
+function toggleRoadster(){if(contract){inform('Road contract · truck only');return;}
+ if(!started||paused||done||careerOpen)return;
+ if(bridgeRun()&&ocean?.state()?.towing){inform('Delivery van attached · stay on the bridge');return;}
+ if(emergency||rollout||ledgeAssist||wreckApproach||recoveryScene?.load||recoveryScene?.winching||flight.tanker?.connected){inform('Finish the current operation before using Roadster');return;}
+ if(roadster){roadster=false;roadsterLaunch=0;jetThrottle=.35;inform('Roadster off · normal flight');return;}
+ if(recoveryMission?.staging&&recoveryScene?.ground&&recoveryScene.stage!=='ledgeLanding'){inform('Finish the crane and rover steps first');return;}
+ if(flight.liters<55||flight.refueling){inform('Roadster needs at least 55 L and a disconnected fuel hose');return;}
+ if(!flight.active&&speed>8){inform('Slow below 8 mph for a straight-up launch');return;}
+ approach=null;takeoffRun=null;hover=null;leveling=false;airBank=0;airHeading=yaw;driveDir=1;
+ if(!flight.active){
+  flightSystem.toggle({z,condition:lastIncident.condition,freeFlight,openAirspace:true},inform);
+  flight=flightSystem.state(x,z,track(z)+x);if(!flight.active)return;
+  roadsterLaunch=1.8;speed=0;desiredGear=true;ledgeTouch=null;
+ }
+ roadster=true;jetThrottle=1;burst(.34,.62,590);inform('Roadster boost · high fuel burn · V to land straight down');
+}
+function guideWreck(){
+ if(!started||paused||done||careerOpen||!recovery())return;
+ if(wreckApproach){wreckApproach=null;jetThrottle=.26;airHeading=yaw;inform('Recovery approach canceled');return;}
+ if(!['pickup','drop'].includes(recoveryScene?.action)){inform('Complete the highlighted recovery step first');return;}
+ if(emergency||rollout||flight.tanker?.connected||recoveryScene.winching||flight.liters<40){inform('Need 40 L and no active landing, tanker or winch operation');return;}
+ if(!flight.active){
+  if(speed>8||flight.alt>1.5){inform('Stop on the ground before starting a guided approach');return;}
+  toggleHover();if(!flight.active)return;
+ }
+ roadster=false;roadsterLaunch=0;approach=null;ledgeAssist=null;hover=null;
+ desiredGear=true;wreckApproach={stage:recoveryScene.stage};airHeading=yaw;jetThrottle=.30;
+ inform('Recovery approach · slowing and descending to a safe winch height');
+}
+function flyToggle(){if(contract){inform('Road contract · truck only');return;}
+ if(!started||paused||done||careerOpen)return;
+ if(bridgeRun()&&ocean?.state()?.towing){inform('Delivery van attached · tow it by road');return;}
+ if(recoveryMission?.staging&&!flight.active&&recoveryScene?.ground&&recoveryScene.stage!=='ledgeLanding'){inform('Complete the highlighted crane or rover step before taking off.');return;}
+ if(!flight.active&&driveDir<0&&speed>1.5){inform('Stop reversing before takeoff');return;}
+ if(emergency){inform('Vertical landing committed · keep clear');return;}
+ if(roadster&&flight.active){verticalLand();return;}
+ if(wreckApproach){guideWreck();return;}
+ if(hover){toggleHover();return;}
+ if(rollout){inform('Landing in progress · wait for a full stop');return;}
+ if(recoveryMission?.staging&&flight.active&&recoveryScene?.ground){verticalLand();return;}
+ if(flight.active){
+   if(approach){approach=null;inform('Approach cancelled · manual flight');return;}
+   const target=activeRunway();
+   if(fieldRange(target)){
+    approach=chooseApproach(target);desiredGear=true;leveling=false;inform('Landing assist · lining up and lowering gear');return;
+   }
+   if(ambulance()){inform('Fly toward the marked runway, or use V to land here');return;}
+   if(flight.tanker?.serving)inform('Landing cancels tanker service');
+ }
+ if(!flight.active){
+  if(takeoffRun){takeoffRun=null;inform('Runway takeoff canceled');return;}
+  const r=airportAt(track(z)+x,z);
+  if(flight.alt<.15&&r&&speed<55){
+   if(flight.fuel<2){inform('Refuel before takeoff');return;}
+   const forward=r.to-z,back=z-r.from,dir=forward<920&&back>forward?-1:back<920&&forward>back?1:Math.cos(yaw)<0?-1:1;
+   takeoffRun={...r,dir};driveDir=1;desiredGear=true;inform('Runway takeoff armed · hold Gas to reach 55 MPH');return;
+  }
+  driveDir=1;rollout=false;jetThrottle=.44;airHeading=yaw;airBank=0;leveling=false;ledgeTouch=null;
+ }
+ flightSystem.toggle({z,condition:lastIncident.condition,freeFlight,openAirspace:true},inform);
+ flight=flightSystem.state(x,z,track(z)+x);if(flight.active){airHeading=yaw;burst(.24,.56,610);}
+}
+function rescueTerrain(X,s){
+ const job=recoveryMission;if(!job?.staging)return null;
+ const baseline=terrainGrade(s),w=recoveryScene?.wreck??job.wreck;
+ let ground=null;
+ for(const spot of [job.staging,w]){
+  if(!spot||!Number.isFinite(spot.y))continue;
+  const range=spot.kind==='ledge'?104:84,dist=Math.hypot(X-spot.x,s-spot.z);
+  if(dist>=range)continue;
+  const f=clamp((range-dist)/(range-spot.radius*.73),0,1),blend=f*f*(3-2*f);
+  const y=baseline+(spot.y-baseline)*blend;
+  ground=ground===null?y:Math.min(ground,y);
+ }
+ return ground;
+}
+function recoveryInput(){
+ const X=track(z)+x;
+ return {x:X,z,alt:flight.alt,worldY:(rescueTerrain(X,z)??terrainGrade(z))+flight.alt,speed,hover:!!hover&&!hover.landing,activeFlight:flight.active,ledgeTouch,elapsed,heading:yaw,fuel:flight.fuel};
+}
+function useCrane(){
+ if(!started||paused||done||careerOpen||!recovery())return;
+ recoverySystem?.update(0,recoveryInput());
+ recoverySystem?.crane();recoveryScene=recoverySystem?.state()??null;
+}
+function useRover(){
+ if(!started||paused||done||careerOpen||!recovery())return;
+ recoverySystem.update(0,recoveryInput());recoverySystem.rover();recoveryScene=recoverySystem.state();
+}
+function toggleHover(){if(contract){inform('Road contract · truck only');return;}
+ if(!started||paused||done||careerOpen||($('regionalMap').open||$('cityAtlas').open))return;
+ if(hover){
+  if(recoveryScene?.winching){inform('Stop the winch before leaving hover');return;}
+  if(hover.landing){hover.landing=false;hover.alt=Math.max(28,flight.alt);inform('Rotor descent canceled · hover holding');return;}
+  hover=null;airHeading=yaw;airBank=0;jetThrottle=recoveryScene?.load ? .34 : .46;
+  inform('Hover off · wing flight restored');return;
+ }
+ if(bridgeRun()&&(ocean?.state()?.towing||ocean?.state()?.operating)){inform('Finish the ground tow before lifting off');return;}
+ if(recoveryScene?.ground&&recoveryScene.stage!=='ledgeLanding'){inform('Finish the crane and rover before moving off the ledge');return;}
+ if(flight.tanker?.connected||flight.refueling){inform('Disconnect the fuel hose before hovering');return;}
+ if(!flight.active){
+  if(!flightSystem.engageHover({condition:lastIncident.condition},inform))return;
+  flight=flightSystem.state(x,z,track(z)+x);
+ }
+ if(emergency&&flight.alt<13){inform('Touchdown imminent · press Hover again when the wheels are down');return;}
+ const momentum=driveDir;
+ emergency=null;rollout=false;ledgeAssist=null;roadster=false;roadsterLaunch=0;wreckApproach=null;approach=null;takeoffRun=null;ledgeTouch=null;
+ if(flight.alt<4)desiredGear=true;
+ const d=Math.min(280,speed*1.467*.38)*momentum;
+ hover={x:clamp(track(z)+x+Math.sin(yaw)*d,-worldEdge,worldEdge),z:clamp(z+Math.cos(yaw)*d,lowerRoad,upperRoad),
+  alt:Math.max(52,flight.alt),t:0,ux:0,uz:0,landing:false,braking:Math.min(2.7,speed/38)};
+ driveDir=1;airBank=0;leveling=true;
+ burst(.29,.50,380);inform(speed>16?'Hover engaged · slowing to a hold':'Hover on · W/A/S/D move · Q/Z height');
+}
+function useWinch(){
+ if(!started||paused||done||careerOpen||!recovery())return;
+ recoverySystem?.update(0,recoveryInput());
+ const engaged=recoverySystem?.winch();
+ if(engaged&&hover){hover.alt=flight.alt;}
+ recoveryScene=recoverySystem?.state()??null;
+}
+function straightenFlight(){
+ if(!started||paused||done||!flight.active||approach||hover)return;
+ leveling=true;inform('Wings level · holding '+compass(airHeading)+' heading');
+}
+function verticalLand(){
+ if(!started||paused||done||careerOpen)return;
+ if(emergency){inform('Vertical landing committed · stay clear of the jets');return;}
+ if(recoveryScene?.load){inform('Set the suspended load down before landing');return;}
+ const plannedLedge=recoveryScene?.stage==='ledgeLanding'?recoveryMission?.staging:null;
+ const ledge=plannedLedge&&(!roadster||Math.hypot(plannedLedge.x-track(z)-x,plannedLedge.z-z)<=plannedLedge.radius*.72)?plannedLedge:null;
+ if(ledgeAssist){ledgeAssist=null;jetThrottle=.23;airHeading=yaw;inform('Approach canceled · manual flight restored');return;}
+ if(hover&&!plannedLedge){
+  if(hover.landing){hover.landing=false;hover.alt=Math.max(28,flight.alt);inform('Rotor descent canceled · hover holding');return;}
+  hover.landing=true;hover.alt=0;hover.t=4;hover.tracking=null;desiredGear=true;
+  inform('Rotor descent · holding position · gear down');return;
+ }
+ if(!flight.active){inform('Select Take off (F) first, then Vertical land (V).');return;}
+ const X=track(z)+x;
+ const range=ledge?Math.hypot(ledge.x-X,ledge.z-z):0;
+ if(!roadster&&ledge&&(range>ledge.radius*.74||flight.alt>195||flight.alt<26||speed>33||gearExtended<.82)){
+  if(flight.liters<72||flight.tanker?.connected){inform(flight.tanker?.connected?'Wait for the tanker to disconnect.':'Refuel before a vertical approach.');return;}
+  ledgeAssist=ledge;desiredGear=true;approach=null;takeoffRun=null;rollout=false;hover=null;
+  inform('Vertical approach engaged. The truck will line up, lower the gear, then descend. Press V again to cancel.');return;
+ }
+ if(flight.alt<12){inform('Climb above 12 feet first.');return;}
+ const estimate=roadster?80+flight.alt*.31:30+flight.alt*.20;
+ if(flight.liters<estimate){inform('Need about '+Math.ceil(estimate)+' L for vertical landing · use runway or SOS');return;}
+ if(flight.tanker?.connected){inform('Press SOS to disconnect before using the landing jets');return;}
+ if(!roadster&&flight.alt<25&&gearExtended<.75){inform('Lower the gear before attempting a low vertical landing');desiredGear=true;return;}
+ emergency={x:X,z,vx:roadster?0:Math.sin(yaw)*speed*1.467*(ledge? .50:1),vz:roadster?0:Math.cos(yaw)*speed*1.467*(ledge? .50:1),elapsed:0,ledge,roadster};
+ roadsterLaunch=0;wreckApproach=null;
+ desiredGear=true;approach=null;rollout=false;takeoffRun=null;leveling=false;hover=null;ledgeAssist=null;
+ burst(.38,.48,600);inform('Vertical landing · gear down · heavy fuel burn');
+}
+function shiftReverse(){
+ if(!started||paused||done)return;
+ if(flight.active||flight.alt>.8||flight.refueling){inform('Park on the ground before shifting');return;}
+ if(speed>1.3){inform('Stop before shifting gears');return;}
+ speed=0;gasAmount=0;yawRel=0;driveDir=-driveDir;inform(driveDir<0?'Reverse selected · W / ↑ to back up':'Drive selected · W / ↑ to move');
+}
+function sosTanker(){
+ if(!started||paused||done)return;
+ if(emergency){inform('SOS unavailable while vertical landing jets are firing');return;}
+ if(flight.tanker?.serving){flightSystem.cancelSOS(inform);flight=flightSystem.state(x,z,track(z)+x);return;}
+ if(hover?.landing||rollout){inform('Finish landing or cancel your descent first');return;}
+ if(approach||ledgeAssist||wreckApproach||roadsterLaunch){inform('Cancel the approach before requesting a tanker');return;}
+ flightSystem.sos({z,x,speed,condition:lastIncident.condition,openAirspace:true,freeFlight},inform);
+ flight=flightSystem.state(x,z,track(z)+x);
+}
+function startRefuel(){
+ if(!started||paused||done)return;
+ if(flightSystem.refuel({x,z,speed},inform))burst(.12,.22,975);
+ flight=flightSystem.state(x,z,track(z)+x);
+}
+function tick(dt){
+ if(audio){
+  const time=audio.currentTime, enabled=sfx&&started&&!paused&&!done, eBrake=retarder&&gasAmount<.11&&speed>15;
+  master.gain.setTargetAtTime(enabled?.29:0,time,.16);
+  const hz=rpm/60*3;
+  body.frequency.setTargetAtTime(hz*.52,time,.10);
+  engine.frequency.setTargetAtTime(hz,time,.085);
+  gearGain.gain.setTargetAtTime((.17+gasAmount*.28+(eBrake?.20:0))*(shiftFor>0?.41:1),time,.12);
+  if(backupGain)backupGain.gain.setTargetAtTime(enabled&&driveDir<0&&elapsed%1.14<.30?(cam?.10:.16):0,time,.026);
+  if(jetGain){const chop=rotor>.03?(.20+.12*Math.pow(.5+.5*Math.sin(time*40),2))*rotor:0;jetGain.gain.setTargetAtTime(enabled&&flight.active?((cam?.25:.48)*(1-rotor)+chop):0,time,rotor>.1?.023:.12);}
+  if(emsGain){const wave=1-Math.abs(2*((elapsed*.91)%1)-1);
+   emsTone.frequency.setTargetAtTime(630+550*wave,time,.047);
+   emsGain.gain.setTargetAtTime(enabled&&ambulance()&&emsSiren?(flight.alt>90?.12:.22):0,time,.065);
+  }
+  if(patrolAud){patrolAud.frequency.setTargetAtTime(555+228*(.5+.5*Math.sin(elapsed*5.9)),time,.07);
+   patrolAmp.gain.setTargetAtTime(enabled?(lastIncident.siren||0)*(cam?.10:.20):0,time,.1);}
+  filter.frequency.setTargetAtTime((cam?139:230)+gasAmount*(cam?142:270)+(eBrake?270:0)+speed*(cam?.55:.9),time,.14);
+ }
+ if(!started||paused||done||careerOpen||$('shops89').open||$('board').open||$('viewOptions').open||($('regionalMap').open||$('cityAtlas').open))return;
+ elapsed+=dt;touchdown=Math.max(0,touchdown-dt*1.65);jackWarn=Math.max(0,jackWarn-dt);hit=Math.max(0,hit-dt);noticeFor=Math.max(0,noticeFor-dt);sideWarn=Math.max(0,sideWarn-dt);
+ const fast=keys.has('w')||keys.has('arrowup'),slow=keys.has('s')||keys.has('arrowdown'),brake=(!flight.active&&slow)||keys.has(' ')||rollout||!!(recoveryMission?.staging&&flight.active&&!hover&&slow&&jetThrottle<.23),gas=!flight.active&&fast,turn=H89.steer||Number(keys.has('d')||keys.has('arrowright'))-Number(keys.has('a')||keys.has('arrowleft'));
+ if(brake!==brakeHeld){if(brake&&speed>4)burst(.26,.37,1880);if(!brake&&brakePressure>.35)burst(.31,.65,1270);brakeHeld=brake;}
+ gasAmount=lerp(gasAmount,gas&&!brake?1:0,1-Math.exp(-dt*(gas?5.2:8)));
+ brakePressure=lerp(brakePressure,brake?1:0,1-Math.exp(-dt*(brake?(bridgeRun()&&ocean?.state()?.towing?4.8:7/(contract?.job.mass??1)):9)));
+ const wasAir=flight.alt>.12,previousVertical=flight.vertical;
+ if(emergency)emergency.elapsed+=dt;
+ storm=mode==='storm'||recoveryMission?.id==='washout'?clamp(.72+Math.sin(elapsed*.37)*.23,0,1):0;
+ if(roadsterLaunch>0)roadsterLaunch=Math.max(0,roadsterLaunch-dt);
+ if(wreckApproach&&(!flight.active||recoveryScene?.stage!==wreckApproach.stage))wreckApproach=null;
+ const guide=wreckApproach?recoveryScene?.target:null;
+ const guideGap=guide?Math.hypot(guide.x-track(z)-x,guide.z-z):Infinity;
+ const guideGround=guide?(rescueTerrain(track(z)+x,z)??terrainGrade(z)):0;
+ const guideAlt=guide?clamp((guide.y??terrainGrade(guide.z))-guideGround+lerp(57,218,clamp((guideGap-28)/205,0,1)),40,650):null;
+ if(flight.active&&!approach&&!emergency&&!hover&&!ledgeAssist&&!guide&&!roadsterLaunch)jetThrottle=clamp(jetThrottle+(Number(fast)-Number(slow))*dt*.47,0,1);
+ const gapToLedge=ledgeAssist?Math.hypot(ledgeAssist.x-track(z)-x,ledgeAssist.z-z):Infinity;
+ const glide=roadsterLaunch?225:guide?guideAlt:ledgeAssist?(gapToLedge>250?175:86):approach?approach.phase==='intercept'?clamp(flight.alt,165,340):Math.max(18,(265-approach.dir*(z-approach.threshold))*.20):null;
+ const flaring=rollout&&flight.alt<48;
+ if(flight.alt>15)airportDeparture=false;
+ const verticalRequest=emergency?{settled:emergency.elapsed>=.56&&(gearExtended>.84||flight.alt>38),roadster:emergency.roadster}:null;
+ if(hover&&!hover.landing&&!recoveryScene?.winching){
+  const step=Number(keys.has('q'))-Number(keys.has('z'));
+  hover.alt=clamp(hover.alt+step*dt*(recoveryMission?.staging?53:75),recoveryMission?.staging?33:18,5000);
+ }
+ flightSystem.step(dt,{z,x,speed:speed*driveDir,distanceFt,worldX:track(z)+x,worldY:(rescueTerrain(track(z)+x,z)??terrainGrade(z)),heading:yaw,gas:flight.active?jetThrottle>.65:gas,brake,freeFlight,openAirspace:true,
+   climb:keys.has('q'),descend:keys.has('z'),approachAlt:glide,flare:flaring,verticalLanding:verticalRequest,hoverAltitude:hover?.alt,hoverLanding:!!hover?.landing,slungLoad:recoveryScene?.load,roadster,roadsterLaunch:!!roadsterLaunch,condition:lastIncident.condition},inform);
+ flight=flightSystem.state(x,z,track(z)+x);
+ if(!flight.active){roadster=false;roadsterLaunch=0;wreckApproach=null;}
+ if(approach&&!flight.active&&!rollout)approach=null;
+ if(ledgeAssist&&!flight.active)ledgeAssist=null;
+ if(ledgeAssist&&gapToLedge<13&&flight.alt>=45&&flight.alt<=111&&speed<16&&gearExtended>.85){ledgeAssist=null;verticalLand();}
+ const rotorTouched=!!hover?.landing&&!flight.active&&flight.alt<.12;
+ if(hover&&!flight.active&&!rotorTouched){hover=null;inform('Rotor power lost · gliding');}
+ rotor=lerp(rotor,hover?1:0,1-Math.exp(-dt*(hover?3.5:1.8)));
+ if(emergency&&!flight.active&&flight.alt>.12){emergency=null;inform('Landing jets lost · switching to glide');}
+ wing=lerp(wing,!hover&&(flight.active||flight.alt>8)?1:0,Math.min(1,dt*2.8*mods.wings));
+ gearExtended=lerp(gearExtended,desiredGear?1:0,Math.min(1,dt*2.7));
+ const air=flight.alt>1.5,airport=airportAt(track(z)+x,z);
+ const hwPavement=highway.nearest(track(z)+x,z,27),hospitalPavement=hospitalRoads?.nearest(track(z)+x,z);
+ const nearPavement=hwPavement?.inside&&(!hospitalPavement?.inside||hwPavement.distance<hospitalPavement.distance)?hwPavement:hospitalPavement;
+ pavement=Plazas.road(track(z)+x,z)??Routes89.street(track(z)+x,z)??(nearPavement?.inside?nearPavement:null);
+ const margins=ocean?.edge(z);
+ if(margins?.active&&x>=-margins.left&&x<=margins.right)pavement={inside:true,y:terrainGrade(z)+.18,heading:Math.atan2(track(z+4)-track(z-4),8)};
+ const onPavement=!!pavement;
+ const ground=terrainGrade(z);
+ const elevated=onPavement&&Number.isFinite(pavement.y)?pavement.y-ground:0;
+ const rockyGround=rescueTerrain(track(z)+x,z);
+ roadGroundY=rockyGround??(ground+elevated*(air?clamp(1-flight.alt/220,0,1):1));
+ const off=Math.abs(x)>window.TruckRoadWidth(z)-.3&&!air&&!flight.parked&&!airport&&!onPavement;
+ const slope=onPavement&&Math.abs(x)>window.TruckRoadWidth(z)-1
+  ?(pavement.slope??0)*Math.cos(yaw-(pavement.heading??0))
+  :(terrainGrade(z+4)-terrainGrade(z-4))/8*Math.cos(yaw);
+ const bands=[0,8,15,23,32,43,54,64,76], ideal=clamp(bands.findIndex((lim,i)=>i>0&&speed<lim),1,8);
+ shiftFor=Math.max(0,shiftFor-dt);
+ const wantGear=speed>=76?8:ideal;
+ if(wantGear!==gear&&(speed>bands[gear]+.7||speed<bands[gear-1]-1.0)&&shiftFor<=0){gear=wantGear;shiftFor=.35;}
+ const ratio=clamp((speed-bands[gear-1])/(bands[gear]-bands[gear-1]),0,1);
+ let targetRPM=gear===1?650+ratio*1150:1030+ratio*790;
+ if(shiftFor>0)targetRPM*=.91;
+ rpm=lerp(rpm,targetRPM,Math.min(1,dt*6));
+ const throttle=gasAmount*(lastIncident.condition<1?0:.64+lastIncident.condition*.0036)*(shiftFor>0?.26:1);
+ const fullPower=clamp((flight.alt-220)/460,0,1);
+ const cruiseCap=roadster?lerp(185,621,fullPower):recoveryScene?.load?(recoveryScene.load==='truck'?76:99):recoveryMission?.staging?136:lerp(112,maxFlightSpeed,fullPower);
+ const pull=hover||emergency||flight.fuel<=0||flight.refueling?0:flight.active?(brake?0:Math.max(0,7.5-speed*.035)+jetThrottle*(roadster?44+110*fullPower:24+74*fullPower)):0;
+ const pullingTow=bridgeRun()&&!!ocean?.state()?.towing;
+ const rig=ambulance()?'ambulance':bridgeRun()?'tow':recovery()?'heavy':'freight';
+ const roadState={rig,payload:contract?.job.mass??1,loaded:pullingTow,speed,off,rain:storm,reverse:driveDir<0,tires:mods.tires,slope,
+  throttle:flight.liters<=0||flight.refueling?0:throttle,
+  brake:brakePressure,brakeMod:mods.brakes,retarder:retarder&&gasAmount<.12,disabled:lastIncident.condition<1};
+ const acceleration=flight.active||air?(pull-brakePressure*42-(.41+speed*speed*.000035)-(lastIncident.condition<1?10:0)):roadDynamics.longitudinal(roadState);
+ speed=clamp(speed+acceleration*dt,0,flight.active?cruiseCap:air?lerp(90,135,clamp(flight.alt/300,0,1)):115);
+ if(flight.refueling)speed=0;
+ if(bridgeRun()&&ocean?.state()?.towing)speed=Math.min(speed,46);
+ if(driveDir<0)speed=Math.min(speed,!ambulance()&&!recovery()&&Math.abs(wrap(trailerYaw-yaw))>.63?3.8:12);
+ if(flight.tanker?.serving&&!hover){
+  const gap=Math.hypot(flight.tanker.x-track(z)-x,flight.tanker.z-z);
+  if(flight.tanker.connected||flight.tanker.phase==='intercept'&&gap<950){
+   const cap=flight.tanker.connected?72:94;
+   if(speed>cap)speed=Math.max(cap,speed-210*dt);
+  }
+ }
+ const gust=storm*(Math.sin(elapsed*.9)*8+Math.sin(elapsed*.29+1)*13)*(recovery()? .40:1);
+ const manualAir=flight.active&&!approach&&!rollout&&!emergency&&!hover&&!ledgeAssist&&!guide&&!roadsterLaunch;
+ steer=lerp(steer,turn,1-Math.exp(-dt*(manualAir?5.6:9)));
+ let vz=0,vx=0;
+ const oldZ=z, worldX=track(z)+x,oldYaw=yaw,oldTail=trailerYaw;
+ if(emergency){
+  const e=emergency,t=e.elapsed,drift=t*Math.exp(-5.2*t);
+  const correction=e.ledge&&!e.roadster?(1-Math.exp(-1.65*t))*.46:0;
+  vx=(e.x+(e.ledge?e.ledge.x-e.x:0)*correction+e.vx*drift-worldX)/dt;
+  vz=(e.z+(e.ledge?e.ledge.z-e.z:0)*correction+e.vz*drift-z)/dt;
+  speed=Math.hypot(vx,vz)/1.467;
+  airBank=lerp(airBank,0,1-Math.exp(-dt*5));yawRel=0;airHeading=yaw;
+ }else if(roadsterLaunch){
+  speed=0;airHeading=yaw;airBank=0;
+ }else if(guide){
+  const ex=guide.x-worldX,ez=guide.z-z;
+  const clearance=guideGround+flight.alt-(guide.y??terrainGrade(guide.z));
+  const pace=clamp(guideGap*.22,0,118)*(clearance<30?.28:1);
+  speed=lerp(speed,pace,1-Math.exp(-dt*2.05));
+  const move=Math.min(speed*1.467,guideGap/dt);
+  vx=ex/Math.max(.01,guideGap)*move;vz=ez/Math.max(.01,guideGap)*move;
+  if(guideGap>14)yaw=posMove(yaw,Math.atan2(ex,ez),1-Math.exp(-dt*1.7));
+  airHeading=yaw;airBank=lerp(airBank,0,1-Math.exp(-dt*4.2));
+  if(guideGap<9&&clearance>=33&&clearance<=85&&Math.abs(flight.vertical)<13&&speed<10){
+   hover={x:guide.x,z:guide.z,alt:Math.max(37,flight.alt),t:0,ux:0,uz:0,landing:false,tracking:recoveryScene.stage};
+   wreckApproach=null;inform('Hover established · press Y to operate the winch');
+  }
+ }else if(ledgeAssist){
+  const ex=ledgeAssist.x-worldX,ez=ledgeAssist.z-z,gap=Math.hypot(ex,ez);
+  speed=lerp(speed,clamp(gap*.21,0,110),1-Math.exp(-dt*2.0));
+  const move=Math.min(speed*1.467,gap/dt);
+  vx=ex/Math.max(.01,gap)*move;vz=ez/Math.max(.01,gap)*move;
+  if(gap>9)yaw=posMove(yaw,Math.atan2(ex,ez),1-Math.exp(-dt*2.05));
+  airHeading=yaw;airBank=lerp(airBank,0,1-Math.exp(-dt*4.2));
+ }else if(hover){
+  const h=hover;
+  h.t+=dt;
+  const locked=h.landing||!!recoveryScene?.winching;
+  const forwards=locked?0:Number(fast)-Number(slow);
+  const side=locked?0:Number(keys.has('d'))-Number(keys.has('a'));
+  const headingInput=locked?0:Number(keys.has('arrowright'))-Number(keys.has('arrowleft'));
+  const movingTarget=recoveryScene?.target;
+  if((!locked&&(forwards||side||keys.has('q')||keys.has('z')))||h.tracking!==recoveryScene?.stage)h.tracking=null;
+  if(h.tracking&&movingTarget){
+   h.x=lerp(h.x,movingTarget.x,1-Math.exp(-dt*4.2));
+   h.z=lerp(h.z,movingTarget.z,1-Math.exp(-dt*4.2));
+   const base=rescueTerrain(worldX,z)??terrainGrade(z);
+   h.alt=clamp((movingTarget.y??base)-base+57,33,110);
+  }
+  yaw=wrap(yaw+headingInput*dt*.82);
+  const c=Math.cos(yaw),sn=Math.sin(yaw);
+  const pace=(recoveryScene?.load==='truck'?34:recoveryMission?.staging?38:58)/Math.max(1,Math.hypot(forwards,side));
+  h.x=clamp(h.x+(forwards*sn+side*c)*dt*pace,-worldEdge,worldEdge);
+  h.z=clamp(h.z+(forwards*c-side*sn)*dt*pace,lowerRoad,upperRoad);
+  const cushion=h.t*Math.exp(-(recoveryMission?.staging?7.8:6.5)*h.t);
+  const desiredX=clamp(h.x+h.ux*cushion,-worldEdge,worldEdge),desiredZ=clamp(h.z+h.uz*cushion,lowerRoad,upperRoad);
+  const alpha=1-Math.exp(-dt*(h.t<(h.braking??0)?2.62:6.8));
+  vx=(desiredX-worldX)*alpha/dt;vz=(desiredZ-z)*alpha/dt;speed=Math.hypot(vx,vz)/1.467;
+  airBank=lerp(airBank,-side*.07,1-Math.exp(-dt*4.2));airHeading=yaw;yawRel=0;
+ }else if(approach||rollout||takeoffRun){
+  const a=approach||rollout||takeoffRun,error=a.x-worldX,rwyYaw=approachHeading(a.dir);
+  yawRel=0;airBank=lerp(airBank,0,1-Math.exp(-dt*4.6));
+  if(approach){
+   const u=a.dir*(z-a.threshold),length=a.to-a.from;
+   if(a.phase==='final'&&u>length-395){a.phase='intercept';inform('Going around · returning to the approach lights');}
+   if(a.phase==='intercept'){
+    const gap=Math.hypot(error,a.gate-z);
+    if(gap<105||u<0&&Math.abs(error)<100&&Math.abs(a.gate-z)<140){
+     if(flight.alt<=440)a.phase='final';
+     else{
+      speed=lerp(speed,0,1-Math.exp(-dt*3.9));
+      yaw=posMove(yaw,rwyYaw,1-Math.exp(-dt*3));
+     }
+    }else{
+     speed=lerp(speed,clamp(gap*.18,42,142),1-Math.exp(-dt*1.9));
+     const rate=Math.min(speed*1.467,gap/dt);
+     vx=error/Math.max(.01,gap)*rate;vz=(a.gate-z)/Math.max(.01,gap)*rate;
+     yaw=posMove(yaw,Math.atan2(vx,vz),1-Math.exp(-dt*2.1));
+    }
+   }
+   if(a.phase==='final'){
+    speed=lerp(speed,flight.alt>350?137:flight.alt>100?100:72,1-Math.exp(-dt*1.5));
+    vx=clamp(error*(u>-420?2.6:1.35),-310,310);vz=a.dir*speed*1.467;
+    yaw=posMove(yaw,rwyYaw+a.dir*clamp(Math.atan2(vx,Math.max(75,speed*1.467)),-.50,.50),1-Math.exp(-dt*4.7));
+    if(u>=145&&u<length-320&&flight.alt<55&&Math.abs(error)<a.half*.66&&gearExtended>.86){
+     flightSystem.toggle({z,condition:lastIncident.condition,openAirspace:true},()=>{});flight=flightSystem.state(x,z,track(z)+x);
+     rollout=a;approach=null;inform('Landing clearance · gear down');
+    }
+   }
+  }else{
+   vx=clamp(error*5,-95,95);
+   yaw=posMove(yaw,rwyYaw,1-Math.exp(-dt*5));
+   if(rollout&&flight.alt>.1)speed=Math.max(27,speed);
+   if(rollout&&flight.alt<=.1&&ambulance()&&a.dir*(pointZ(a)-z)>103){
+    speed=Math.max(speed,27); // Automatic short taxi to the marked patient/handoff zone.
+   }
+   vz=a.dir*speed*1.467;
+  }
+  airHeading=yaw;
+ }else if(manualAir){
+  if(turn)leveling=false;
+  airBank=lerp(airBank,leveling?0:-steer*.23,1-Math.exp(-dt*(leveling?13:turn?4.9:6.5)));
+  if(!leveling){
+   const turnRate=lerp(.82,.29,clamp((speed-100)/360,0,1))*(recoveryMission?.staging? .68:1);
+   airHeading=wrap(airHeading+(-airBank/.23)*turnRate*dt);
+  }else if(Math.abs(airBank)<.002){airBank=0;leveling=false;}
+  yaw=airHeading;vx=Math.sin(yaw)*speed*1.467+gust;vz=Math.cos(yaw)*speed*1.467;
+ }else if(air){
+  // Unpowered landings preserve heading and position. Use V to hover in place.
+  airBank=lerp(airBank,0,1-Math.exp(-dt*4));
+  yawRel=0;vx=Math.sin(yaw)*speed*1.467;vz=Math.cos(yaw)*speed*1.467;
+ }else{
+  const dynamic=roadDynamics.steering({...roadState,speed,steer,yaw,angle:yawRel,motion:groundCourse,dt});
+  yawRel=dynamic.wheel;yaw=dynamic.yaw;groundCourse=dynamic.course;vx=dynamic.vx;vz=dynamic.vz;
+ }
+ if(air||rollout||takeoffRun)groundCourse=null;
+ z=clamp(z+vz*dt,lowerRoad,upperRoad);
+ x=clamp(worldX+vx*dt,-worldEdge,worldEdge)-track(z);
+ const bridgeRail=ocean?.edge(z);
+ if(bridgeRail?.active&&flight.alt<2.7&&(x>bridgeRail.right-2.8||x<2.8-bridgeRail.left)){
+  x=clamp(x,2.8-bridgeRail.left,bridgeRail.right-2.8);speed*=Math.exp(-dt*3.8);
+  if(sideWarn<=0&&speed>14){inform('Bridge barrier · ease back into your lane');sideWarn=4;}
+ }
+ distanceFt=Math.hypot(z-oldZ,track(z)+x-worldX);
+ const articulation=wrap(trailerYaw-yaw);
+ if(ambulance()||recovery())trailerYaw=yaw;
+ else {
+  const follow=Math.sin(articulation)*(1-Math.exp(-speed*1.467*dt/46))*(air?1:driveDir);
+  trailerYaw=wrap(yaw+clamp(articulation-follow,-.77,.77));
+ }
+ if((flight.alt<2&&City401.inGrid(z)&&Math.abs(x)>Routes89.step+City401.extent+36)||Plazas.contact(track(z)+x,z,yaw,trailerYaw,flight.alt,ambulance()||recovery())){
+  z=oldZ;x=worldX-track(z);speed=0;yaw=oldYaw;trailerYaw=oldTail;groundCourse=null;distanceFt=0;
+  if(Plazas.contact(worldX,z,yaw,trailerYaw,flight.alt,ambulance()||recovery())){
+   // Recover a blocked landing or impact onto the closest avenue.
+   z=clamp(z,City401.entry,City401.exit);const offset89=Routes89.index(worldX,z)*Routes89.step;x=offset89+clamp(Math.round((worldX-offset89)/540)*540,-2160,2160)+7;
+   yaw=trailerYaw=0;
+  }
+  if(sideWarn<=0){inform(driveDir>0?'Curb · select Reverse to back out':'Curb · select Drive to pull forward');sideWarn=3;}
+ }
+ if(!ambulance()&&!recovery()&&driveDir<0&&speed>2&&Math.abs(articulation)>.66&&jackWarn<=0){inform('Trailer angle high · pull forward to straighten');jackWarn=4;}
+ if(off&&!City401.inGrid(z)&&Math.abs(x)<28&&speed>15&&sideWarn<=0){inform('Shoulder · ease back onto the road');sideWarn=5;}
+ if(takeoffRun){
+  const a=takeoffRun;
+  if(a.dir>0?z>a.to-60:z<a.from+60){takeoffRun=null;inform('Runway end · turn around for another takeoff');}
+  else if(speed>=55){
+   takeoffRun=null;jetThrottle=.76;airHeading=yaw=approachHeading(a.dir);airBank=0;leveling=false;
+   flightSystem.toggle({z,condition:lastIncident.condition,openAirspace:true,freeFlight},inform);
+   flight=flightSystem.state(x,z,track(z)+x);inform('Rotate · climb and retract gear when clear');
+  }
+ }
+ if(!freeFlight&&flight.active&&z>=finish-1150)airDelivery=true;
+ if((wasAir||emergency||rotorTouched)&&flight.alt<=.12&&(!emergency||!flight.active)){
+  const paved=airportAt(track(z)+x,z);
+  const wasEmergency=!!emergency;
+  const sink=Math.abs(Math.min(0,previousVertical));
+  touchdown=1;touchdownForce=clamp(.35+sink/45+(gearExtended<.78?.28:0)+(paved?0:.09),.38,1);
+  if(gearExtended<.75){
+   touchdownLabel='BELLY CONTACT';integrity=Math.max(0,integrity-32);speed*=.25;
+   inform('Belly landing · cargo damaged');burst(.48,.48,480);
+  }else{
+   touchdownLabel=rotorTouched?'ROTOR TOUCHDOWN':wasEmergency?'VERTICAL TOUCHDOWN':paved?'TOUCHDOWN · BRAKING':'ROAD TOUCHDOWN';
+   burst(.32+touchdownForce*.23,.23,250);burst(.15+touchdownForce*.16,.32,1400);
+   if(!wasEmergency&&!paved&&speed>75){integrity=Math.max(0,integrity-12);speed*=.67;inform('Hard road landing · cargo damaged');}
+   else if(rotorTouched)inform('Rotor touchdown · wheels down');
+   else if(wasEmergency)inform('Touchdown on landing gear · vertical jets off');
+   else if(paved)inform('Wheels down · runway braking');
+  }
+  if(emergency?.ledge&&gearExtended>.75&&Math.hypot(emergency.ledge.x-track(z)-x,emergency.ledge.z-z)<=emergency.ledge.radius){
+   ledgeTouch=emergency.ledge.id;touchdownLabel='ROCK LEDGE TOUCHDOWN';
+   inform('Vertical touchdown on the ledge · press Crane to clear the rocks');
+  }
+  if(wasEmergency||rotorTouched){emergency=null;hover=null;speed=0;rollout=false;yawRel=0;}
+  desiredGear=true;
+ }
+ if(rollout&&speed<3&&flight.alt<.15){rollout=false;speed=0;}
+
+ if(distanceFt<.005&&speed>8&&sideWarn<=0){inform('Map edge · steer back into the valley');sideWarn=4;}
+ if(bridgeRun())ocean?.update(dt,{x:track(z)+x,z,alt:flight.alt,speed,activeFlight:flight.active});
+ if(recovery()){
+  recoveryScene=recoverySystem?.update(dt,recoveryInput())??null;
+  if(recoveryScene?.complete){end(true,'recovered');return;}
+ }
+ const roadBlock=recoveryMission?.id==='blockage'&&!recoveryScene?.load&&recoveryScene?.target&&recoveryScene.stage===recoveryMission.stages[0].id?recoveryMission.stages[0].target.z:null;
+ const outcome=incidentSystem.step(dt,{z,x,speed,yaw,rain:storm,recoveryBlockZ:roadBlock,signedSpeed:vz/1.467,brake:brakePressure,steer,alt:flight.alt,sideRoad:onPavement&&Math.abs(x)>window.TruckRoadWidth(z)+1,airfield:!!airport||rollout||!!takeoffRun||!!emergency||!!approach&&flight.active,emergencySiren:ambulance()&&emsSiren&&flight.alt<70},hit);
+ if(!air&&!rollout&&!emergency&&!Plazas.contact(track(z)+x+outcome.push*dt,z,yaw,trailerYaw,flight.alt,ambulance()||recovery()))x+=outcome.push*dt;
+ lastIncident=incidentSystem.snapshot(z);car=lastIncident.car;
+ if(outcome.hit){
+  runHits++;const e=outcome.hit.energy;speed=Math.max(0,speed-Math.min(speed*.89,6+e*.28));integrity=Math.max(0,integrity-outcome.lostCargo);
+  hit=1.65;inform(outcome.hit.kind==='barrier'?'Barrier strike · steering unsettled':e>27?'Heavy collision · check truck damage':'Contact · check your clearance');
+  burst(Math.min(.71,.18+e*.007),.21+e*.004,Math.max(220,655-e*4.1));
+  if(e>24)burst(.38,.57,1420);
+ }
+ const nextPatrol=lastIncident.police?.stage||(lastIncident.dispatch?'dispatch':'');
+ if(nextPatrol!==patrolMode){
+  if(nextPatrol==='arriving')inform('Patrol approaching · slow down');
+  if(nextPatrol==='departed')inform('Patrol cleared you to continue');
+  patrolMode=nextPatrol;
+ }
+ if(contract){
+  const result=contract.tick(dt,{time:elapsed,x,z,speed,alt:flight.alt,cargo:integrity,off,accel:acceleration});
+  if(result.failure){end(false,result.failure);return}
+  if(result.complete&&lastIncident.condition>0&&integrity>0){end(true,'road');return}
+  if(result.message)inform(result.message);
+  integrity=Math.max(0,integrity-(result.loss||0));
+  if(contract.job.minimum&&integrity<contract.job.minimum){end(false,'Cargo below '+contract.job.minimum+'%');return}
+ }
+ if(outcome.fatal||(integrity===0&&lastIncident.condition>0)){end(false);return}
+ if(flight.runout){end(false,'fuel');return}
+
+}
+function end(success,reason){
+ if(done)return;done=true;keys.clear();
+ const payout=success&&contract?career.payout({job:runSetup.route.job,bonus:contract?.job.bonus??0,cargo:integrity,condition:lastIncident.condition,mode:ambulance()||recovery()||bridgeRun()?'rescue':mode}):0;emsSiren=false;
+ $('eyebrow').textContent=success?'FREIGHT DELIVERED':contract?'CONTRACT FAILED':'DRIVE ENDED';
+ $('headline').textContent=success?'Delivered.':reason==='fuel'?'Out of fuel.':lastIncident.condition<=0?'Truck disabled.':'Cargo lost.';
+ $('blurb').textContent=reason==='fuel'?'Refuel at a station or call the tanker with T.':'Brake before blind bends and leave room when passing.';
+ if(contract){
+  if(success)$('blurb').textContent=contract.job.title+' · '+Math.floor(integrity)+'% cargo · includes '+contract.job.bonus+' bonus points';
+  else if(reason&&reason!=='fuel'){$('headline').textContent=reason;$('blurb').textContent=contract.job.detail}
+ }
+ const result=$('runDebrief'),time=Math.floor(elapsed);
+ result.replaceChildren();
+ for(const [label,value] of [['Run time',Math.floor(time/60)+':'+String(time%60).padStart(2,'0')],['Distance',flight.earnedKm.toFixed(2)+' km'],['Contact hits',String(runHits)],['Career points','+'+payout]]){
+  const item=document.createElement('div'),key=document.createElement('dt'),val=document.createElement('dd');
+  key.textContent=label;val.textContent=value;item.append(key,val);result.append(item);
+ }
+ result.hidden=false;
+ $('start').textContent=contract?(success?'Replay job':'Retry job'):'Drive again';$('continueRoad').hidden=!(success&&(reason==='road'||reason==='runway'&&mode!=='rescue'));for(const btn of auxButtons())btn.hidden=false;$('mainActions').hidden=false;$('overlay').hidden=false;
+}
+function pause(){
+ if(!started||done||careerOpen||$('shops89').open||$('board').open)return;paused=!paused;keys.clear();$('overlay').hidden=!paused;
+ if(paused){$('eyebrow').textContent=freeFlight?'SKY CRUISE':'HIGHWAY 89';$('headline').textContent='Paused.';$('blurb').textContent='Your rig is right where you left it.';$('start').textContent='Resume';for(const btn of auxButtons())btn.hidden=true;$('menuGarage').hidden=false;}
+}
+function begin(nextMode,route=null,groundStart=false){
+ if(!['explore','sky','freight','storm'].includes(nextMode))return;
+ if((nextMode==='freight'||nextMode==='storm')&&!board89.jobs[route?.job])return;
+ if($('shops89').open)$('shops89').close();
+ if(careerOpen){career.close();careerOpen=false;}
+ reset();runSetup={mode:nextMode,route,groundStart};mode=nextMode;contract=Number.isInteger(route?.job)?board89.create(route.job,track):null;incidentSystem.reserve(contract?.job);ems=contract?null:route;freeFlight=mode==='sky';started=true;mods=career.mods();
+ if(!soundChoice)soundState(true);else if(audio&&sfx)audio.resume().catch(()=>{});
+ $('overlay').hidden=true;
+ if(mode==='explore'){
+  roadCruise=true;z=clamp(route?.z??0,lowerRoad,upperRoad);x=6;
+  yaw=trailerYaw=airHeading=Math.atan2(track(z+4)-track(z-4),8);speed=0;
+  if(route?.kind==='street'){
+   x=route.x-track(z);yaw=trailerYaw=airHeading=route.heading;inform(route.label);
+  }else if(route?.id==='401'||route?.id==='downtown'){
+   x=7;if(route.id==='401')inform('404 left · 401 ahead · 406 right');
+  }else if(route?.kind==='airport'){
+   airportDeparture=true;x=tankerAirport.x-track(z);yaw=trailerYaw=airHeading=0;
+   inform('Red Mesa Regional Airport · press F, then hold Gas for runway takeoff');
+  }else inform((route?.label??'Regional drive')+' · follow US 89 or open the map with L');
+ }
+ if(freeFlight)inform('Sky Cruise · tap Fly to deploy your wings');
+ if(contract){const s=contract.spawn;z=s.z;x=s.x-track(z);yaw=trailerYaw=airHeading=s.heading;speed=0;roadGroundY=null;pavement=null}
+ flight=flightSystem.state(x,z,track(z)+x);
+ if(contract)inform(contract.job.title+' · Stay parked to load');else if(mode==='storm')inform('Storm freight · wet roads and shifting crosswinds');
+}
+function showGarage(){
+ if(careerOpen)return;
+ keys.clear();
+ careerOpen=true;
+ if(career.open(()=>{mods=career.mods();careerOpen=false;})===false){careerOpen=false;inform('Garage loading failed');}
+}
+function toggleEMS(){
+ if(!started||!ambulance()||paused||done||careerOpen)return;
+ emsSiren=!emsSiren;inform(emsSiren?'Siren on · nearby road traffic yields':'Siren off');
+}
+function patientAccess(target){
+ const airport=airportAt(track(z)+x,z),byRoad=nearRoadEntrance(target),byRunway=airport?.id===target.id&&nearMissionSpot(target);
+ const valid=!flight.active&&flight.alt<=.21&&speed<2.5&&(byRoad||(byRunway&&gearExtended>=.75));
+ return {valid,byRoad,byRunway};
+}
+function patient(){
+ if(!started||!ambulance()||paused||done||careerOpen)return;
+ const target=activeRunway();
+ if(!patientAccess(target).valid){inform('Stop fully inside the marked '+(medLoaded?'emergency entrance':'pickup zone')+' to continue');return;}
+ if(medLoaded){end(true,'patient');return;}
+ if(patientProcedure){inform(ems.procedure+' · stay parked');return;}
+ patientProcedure={time:0};
+ inform(ems.procedure+' · stay parked for '+Math.ceil(ems.hold)+' seconds');
+}
+$('emsSiren').onclick=toggleEMS;$('patientAction').onclick=patient;
+$('continueRoad').onclick=()=>{
+ if(!done||$('continueRoad').hidden)return;
+ contract=null;incidentSystem.reserve(null);roadCruise=true;done=false;paused=false;airDelivery=false;keys.clear();$('continueRoad').hidden=true;$('overlay').hidden=true;
+ inform('Freight delivered · continue on US 89 or take a scenic turnaround');
+};
+$('start').onclick=()=>paused?pause():done&&runSetup?begin(runSetup.mode,runSetup.route,runSetup.groundStart):begin('explore');
+$('skyStart').onclick=()=>begin('sky');$('career').onclick=showGarage;$('menuGarage').onclick=showGarage;$('landingGear').onclick=switchGear;
+$('levelFlight').onclick=straightenFlight;$('verticalLand').onclick=verticalLand;$('roadster').onclick=toggleRoadster;$('wreckApproach').onclick=guideWreck;
+$('camera').onclick=()=>{cam=1-cam;inform(cam?'Cab camera':'Chase camera');};
+$('pause').onclick=pause;$('fly').onclick=flyToggle;$('reverse').onclick=shiftReverse;$('sos').onclick=sosTanker;$('refuel').onclick=startRefuel;$('sound').onclick=audioOn;$('engineBrake').onclick=toggleRetarder;
+$('hoverToggle').onclick=toggleHover;$('winchToggle').onclick=useWinch;$('craneToggle').onclick=useCrane;$('roverToggle').onclick=useRover;
+const options=$('viewOptions');
+function panelStyle(solid,persist=false){
+ document.body.classList.toggle('interface-solid',solid);
+ $('panelGlass').checked=!solid;$('panelSolid').checked=solid;
+ if(persist)try{localStorage.setItem('highway89-interface',solid?'solid':'glass');}catch(_){}
+}
+try{panelStyle(localStorage.getItem('highway89-interface')==='solid');}catch(_){panelStyle(false);}
+$('panelGlass').onchange=()=>panelStyle(false,true);$('panelSolid').onchange=()=>panelStyle(true,true);
+$('optionsMenu').onclick=$('optionsQuick').onclick=()=>{keys.clear();options.showModal();};
+options.addEventListener('close',()=>keys.clear());
+const drive=['w','a','s','d','q','z','arrowup','arrowleft','arrowdown','arrowright',' '];
+addEventListener('keydown',e=>{if($('shops89').open||$('board').open||careerOpen||$('viewOptions').open||($('regionalMap').open||$('cityAtlas').open)||!$('recoveryGarage').hidden)return;const k=e.key.toLowerCase();if(drive.includes(k)){if(started&&!paused&&!done){e.preventDefault();keys.add(k);}}if(k==='escape'&&!e.repeat)pause();if(k==='l'&&!e.repeat){regionalMap?.open();keys.clear();}if(k==='c'&&!e.repeat)$('camera').click();if(k==='b'&&!e.repeat)toggleRetarder();if(k==='f'&&!e.repeat)flyToggle();if(k==='e'&&!e.repeat)startRefuel();if(k==='r'&&!e.repeat)shiftReverse();if(k==='t'&&!e.repeat)sosTanker();if(k==='g'&&!e.repeat)switchGear();if(k==='x'&&!e.repeat)straightenFlight();if(k==='v'&&!e.repeat)verticalLand();if(k==='i'&&!e.repeat)toggleRoadster();if(k==='m'&&!e.repeat)guideWreck();if(k==='j'&&!e.repeat)toggleHover();if(k==='y'&&!e.repeat)useWinch();if(k==='u'&&!e.repeat)useCrane();if(k==='o'&&!e.repeat)useRover();if(k==='k'&&!e.repeat)showGarage();if(k==='h'&&!e.repeat)toggleEMS();if(k==='p'&&!e.repeat)useService();});
+addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());
+document.querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);if(!paused&&!done)keys.add(k);});for(const n of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,()=>keys.delete(k));});
+function recoveryMarker(){
+ const t=recoveryScene?.target;
+ return t?{id:'winch-'+recoveryScene.stage,name:t.label,x:t.x,y:t.y,ground:recoveryScene.ground,from:t.z-55,to:t.z+55,half:Math.min(52,t.radius??48)}:null;
+}
+const regionalPlaces=[
+ ...City401.places,
+ ...[-1,1].map(id=>({id:'route'+id,region:id,x:id*Routes89.step,z:30700,kind:'explore',side:-id,labelAt:17,district:'Highway '+Routes89.numbers[id+1],short:Routes89.names[id+1],label:Routes89.names[id+1],button:'Drive '+Routes89.numbers[id+1],detail:id<0?'Follow 404 to Fifth Avenue and the Statue of Liberty.':'Follow 406 to Westminster and the clock tower.'})),
+ ...[{id:'parkway',label:'Harbor Parkway',short:'Parkway',x:-6250,z:31073,heading:Math.PI/2,side:1,labelAt:1,detail:'Head east into Toronto, then continue to London. Turn south at University Avenue for the 401.'},
+ {id:'express',label:'North Express',short:'Express',x:6600,z:33247,heading:-Math.PI/2,side:-1,labelAt:-8,detail:'Drive west from London to Toronto and New York. Stay on 23rd Street to reach Fifth Avenue.'}].map(a=>({...a,kind:'explore',district:'Cross-city road',button:'Drive here'})),
+ {id:tankerAirport.id,kind:'airport',label:tankerAirport.name,short:'Tanker airport',district:'South Approach / Tanker Base',detail:'Start on Runway 36. Once airborne, press T or SOS to call the tanker. It takes off here and meets any rig in wing flight or hover.',button:'Start on runway',x:tankerAirport.x,z:tankerAirport.from+174,side:1},
+ ...[{id:'red-mesa',label:'Red Mesa Free Drive',short:'Red Mesa',z:5500,side:1},{id:'high-ridge',label:'High Ridge Free Drive',short:'High Ridge',z:11100,side:1},{id:'north-harbor',label:'North Harbor Free Drive',short:'North Harbor',z:48820,side:1}].map(p=>({...p,x:track(p.z)+9,kind:'explore',district:'Connected free drive',detail:'Start on US 89 with no timer. You can continue into every district without loading a new map.',button:'Start free drive'}))
+];
+function districtStart(label,x,z,heading){
+ $('cityAtlas').close();keys.clear();
+ begin('explore',{kind:'street',label,x,z,heading});
+}
+$('towerStart').onclick=()=>districtStart('King St · Tower Park',-390,City401.entry+3*City401.block-7,Math.PI/2);
+$('queenStart').onclick=()=>districtStart('Queen St · City Hall',410,City401.entry+5*City401.block+7,-Math.PI/2);
+$('yyz').onclick=()=>location.href='yyz.html';
+function route89Start(id){
+ const q=id<0?29920:30065;begin('explore',{kind:'street',label:Routes89.names[id+1],x:Routes89.centre(id,q)+8,z:q,heading:Math.atan(Routes89.slope(id,q))});
+}
+$('newyork').onclick=()=>route89Start(-1);$('london').onclick=()=>route89Start(1);
+$('hwy401').onclick=()=>begin('explore',City401.places[1]);
+$('downtown401').onclick=()=>begin('explore',City401.places[0]);
+$('airportStart').onclick=()=>begin('explore',regionalPlaces.find(p=>p.kind==='airport'));
+const regionalMap=window.HighwayRegionalMap?.($('regionalMap'),{track,bounds:highway.bounds,roads:window.HighwayRoadNetwork.roads,ocean:ocean?.layout,places:regionalPlaces,
+ current:()=>{
+  const nav=routeGuidance();
+  return {playing:started&&!done,x:track(z)+x,z,tanker:flight.tanker,navigation:nav,
+   target:nav?.target,canSetAirport:started&&!done&&(roadCruise||freeFlight),cruising:roadCruise};
+ },
+ waypoint:p=>{
+  if(p.kind!=='airport'||!(roadCruise||freeFlight))return;
+  airportWaypoint=true;keys.clear();inform('Airport waypoint set · follow the route guidance');
+ },
+ launch:p=>{
+  keys.clear();
+  if(contract&&!done)return;
+  if(p.region)return route89Start(p.region);
+  if(p.heading!=null)return begin("explore",{...p,kind:"street"});
+  begin('explore',p);
+ }
+});
+$('regionMenu').onclick=$('regionQuick').onclick=()=>{keys.clear();regionalMap?.open();};
+$('regionalMap').addEventListener('close',()=>keys.clear());$('cityAtlas').addEventListener('close',()=>keys.clear());
+const navUI=window.HighwayCockpitNav;
+function routeGuidance(){
+ if(!started||done||!navUI)return null;
+ const pos={x:track(z)+x,z},air=flight.active||flight.alt>1,active=activeRunway();
+ function guide(target,step,action,{path,arrived=false,range}={}){
+  if(!Number.isFinite(target?.x)||!Number.isFinite(target?.z))return null;
+  const d=navUI.follow(pos,target,yaw+(driveDir<0&&!air?Math.PI:0),{path,speed});
+  return {...d,target,label:target.label??target.name,step,arrived,action:typeof action==='function'?action(d):action??d.turn,
+   range:range??(arrived?'Here':navUI.distanceLabel(d.feet))};
+ }
+ const strip=(r,label=undefined)=>({...r,label:label??r.name,z:pointZ(r)});
+ const pavementPath=(goal,branch)=>navUI.roadPath(pos,goal,track,branch);
+ if(bridgeRun()){
+  const job=ocean?.state(),t=job?.target;
+  if(!t)return null;
+  const r=ocean.roads[job.towing?1:0],path=air?null:navUI.roadPath(pos,t,track,r.points);
+  const step=job.towing?'Step 2 of 2 · Tow':'Step 1 of 2 · Pickup';
+  const action=job.operating?'Stay parked while the tow line connects':job.ready?(job.towing?'Release tow · P':'Hook the van · P'):
+    air?'Land on US 89 and reach the marked bay':job.distance<315?'Use the right-side bay and stop':d=>d.turn+' on US 89';
+  return guide(t,step,action,{path,arrived:job.ready||job.operating});
+ }
+ if(ambulance()){
+  const gate=roadEntrance(active),atRunway=airportAt(pos.x,z)?.id===active.id;
+  const t=air||atRunway||!gate?strip(active):gate;
+  const ready=patientAccess(active).valid;
+  const path=!air&&!atRunway&&gate?(roadRouteCache?.id===active.id?roadRouteCache.plan?.points:null)||pavementPath(t):null;
+  return guide(t,medLoaded?'Step 2 of 2 · Hospital':'Step 1 of 2 · Patient',ready?(patientProcedure?'Stay parked · '+ems.procedure:(medLoaded?'Hand over patient':ems.procedure)+' · P'):
+    d=>air?(approach?'On approach · gear down':d.turn+(fieldRange(active)?' · F for approach':'')):d.feet<90?'Stop at the marked entrance':d.turn+' on the paved route',{path,arrived:ready});
+ }
+ if(recovery()){
+  const q=recoveryScene,t=q?.target; if(!t)return null;
+  const ready=q.canWinch||q.winching,stage=q.stage;
+  let action=q.winching?'Hold position · operation underway':stage==='ledgeLanding'?(ledgeAssist?'Hold steady · aligning with ledge':air?'Approach the ledge · V to descend':'Take off · F, then V at the ledge'):
+    stage==='clearRocks'?'Park on the ledge · U for crane':stage==='sendRover'?'Park on the ledge · O for rover':
+    ready?(q.load?'Lower the load · Y':'Use winch · Y'):d=>d.turn+(air?' · J to hover near target':' · F to take off or M to guide');
+  return guide(t,'Recovery · '+((q.stepIndex??0)+1)+ ' / '+q.totalSteps,action,{arrived:ready});
+ }
+ if(airportWaypoint||airportDeparture){
+  const here=airportAt(pos.x,z)?.id===tankerAirport.id;
+  if(airportDeparture&&!air||here&&!air)return guide({x:tankerAirport.x,z,label:'Red Mesa Regional Airport'},'Runway 36',takeoffRun?'Hold Gas to accelerate':'F to arm takeoff, then hold Gas',{arrived:true,range:''});
+  const road=targetRoad('tanker-airport-access'),t=air?strip(tankerAirport):{...(road?.points.at(-1)??strip(tankerAirport)),label:'Red Mesa Regional Airport'};
+  const dir=road?.entry?Math.sign(road.entry.z-z)||1:1;
+  let path=null;
+  if(!air&&road?.entry){
+   const route=road.points,entry={x:road.entry.x,z:road.entry.z},onLink=pavement?.road?.id===road.id;
+   path=onLink?route:navUI.roadPath(pos,entry,track).concat(route.slice(1));
+  }
+  return guide(t,air?'Runway 36 · Approach':'Waypoint · Airport',d=>air?(fieldRange(tankerAirport)?d.turn+' · F for approach':d.turn+' toward Runway 36'):
+    d.feet<102?'Follow the airport access road':d.turn+(Math.abs(z-(road?.entry?.z??z))>230?' on US 89 '+(dir>0?'north':'south'):' toward airport access'),{path});
+ }
+ if(roadCruise&&!air&&z>=15700&&z<29970&&Math.cos(yaw)>.25){
+   const rid=Routes89.index(pos.x,z),i=rid+1;
+   if(z<21100)return guide({x:0,z:21100,label:'New York   /   Toronto   /   London'},'Junction', '↖ 404      ↑ 401      ↗ 406');
+   if(z>Routes89.forkStart&&Math.abs(pos.x-Routes89.centre(rid,z))>40){
+    const side=Math.sign(pos.x-Routes89.centre(rid,z)),p=[];
+    for(let q=z;q<30000;q+=24)p.push({x:Routes89.fork(rid,side,q)+7,z:q});
+    const dest={x:rid*Routes89.step+side*1080+7,z:30000,label:Routes89.avenues[i][4+side*2]};
+    return guide(dest,'City entrance','Follow ramp',{path:p.concat(dest)})
+   }
+   const dest={x:rid*Routes89.step+7,z:30000,label:Routes89.names[i]};
+   return guide(dest,'Hwy '+Routes89.numbers[i],d=>d.turn,{path:Routes89.path(rid,z)});
+ }
+ if(roadCruise||freeFlight)return null;
+ if(air||mode==='rescue'){
+  const t=strip(active);
+  return guide(t,mode==='rescue'?(medLoaded?'Step 2 of 2 · Deliver':'Step 1 of 2 · Medical cargo'):'Freight · Air delivery',
+    d=>takeoffRun?'Hold Gas for takeoff':approach?'On approach · gear down':rollout?'Runway rollout · brake':air?d.turn+(fieldRange(active)?' · F for approach':' toward the runway'):'Head to the marked strip · F to fly');
+ }
+ if(contract?.target){
+  const t=contract.target;
+  return guide(t,(contract.stage+1)+'/'+contract.job.stops.length+' · '+t.verb,d=>{
+   if(d.feet<110)return contract.action;
+   if(t.lot&&d.feet<295)return 'Enter right bay · slow down';
+   return contract.job.cross?(contract.job.cross>0?'East · Harbor Pkwy':'West · North Express'):d.turn
+  },{path:contract.path(pos)})
+ }
+ return guide(roadGoal,contract?.job.title??'Freight · Delivery',d=>d.feet<200?'Use the delivery lane and come to a stop':d.turn+' on US 89',{path:pavementPath(roadGoal,targetRoad(deliveryBay.routeId)?.points)});
+}
+function targetRoad(id){return window.HighwayRoadNetwork.roads.find(r=>r.id===id);}
+let before=performance.now();
+function frame(now){H89.poll();updateServices();if(!$('overlay').hidden)menu89();let dt=clamp((now-before)/1000,0,.12);before=now;const count=Math.max(1,Math.ceil(dt/.025));for(let i=0;i<count;i++)tick(dt/count);
+ const activeEmsTarget=started&&ambulance()&&!done?activeRunway():null;
+ const roadDispatch=activeEmsTarget&&!flight.active&&flight.alt<1&&!rollout&&!takeoffRun&&airportAt(track(z)+x,z)?.id!==activeEmsTarget.id;
+ const groundGate=roadDispatch?roadEntrance(activeEmsTarget):null;
+ const gateMarker=roadDispatch?groundDestination(activeEmsTarget):null;
+ const bridge=bridgeRun()&&started&&!done?ocean?.state():null;
+ $('oceanHost').hidden=true;$('oceanAction').hidden=!bridge;
+ $('oceanAction').textContent=bridge?.towing?'Release tow (P)':'Hook tow (P)';
+ const bridgeTarget=bridge?.target?{...bridge.target,ground:true,name:bridge.target.label,from:bridge.target.z-12,to:bridge.target.z+12,half:26}:null;
+ const airportGoal=airportWaypoint&&!bridge&&started&&!done
+  ?(flight.active?{...tankerAirport,z:pointZ(tankerAirport)}:(()=>{
+   const r=targetRoad('tanker-airport-access'),q=r?.points.at(-1);
+   return q?{...q,ground:true,name:tankerAirport.name,from:q.z-16,to:q.z+16,half:15}:null;
+  })()):null;
+ const roadDestination=started&&!done&&contract?contract.target:null;
+ if(!started&&!$('overlay').hidden&&!$('mainSheet').hidden&&!pendingCall){requestAnimationFrame(frame);return}if(render3d){try {render3d(window.scene89={z,x,roadGroundY:pavement||rescueTerrain(track(z)+x,z)!==null?roadGroundY:null,roadSlope:pavement?(pavement.slope??0)*Math.cos(yaw-(pavement.heading??0)):null,car,view:cam,speed,steer,elapsed,dt,braking:brakePressure>.17,yaw,bank:airBank,incident:lastIncident,flight,reversing:driveDir<0,trailerYaw,wing,altitude:flight.alt,freeFlight:freeFlight||flight.alt>600,gearExtended,storm,ambulance:ambulance(),emergencySiren:emsSiren,emergencyLanding:emergency?Math.min(1,emergency.elapsed*7):0,touchdown,touchdownForce,roadster,roadsterLaunch:!!roadsterLaunch,recovery:recovery()||!!bridge,rotor,winch:recoveryScene,bridge,missionTarget:bridgeTarget??airportGoal??(recovery()&&!done?recoveryMarker():ambulance()&&!done?(gateMarker??activeRunway()):flight.active&&mode!=='sky'&&!roadCruise?activeRunway():roadDestination),missionTargetZ:bridgeTarget?.z??airportGoal?.z??(recovery()&&recoveryScene?.target?recoveryScene.target.z:gateMarker?.from!=null?groundGate.z:roadDestination?.z??pointZ(activeRunway())),missionLabel:bridgeTarget?(bridge?.towing?'NORTH SHORE BAY':'STRANDED VAN'):airportGoal?(flight.active?'AIRPORT · RUNWAY 36':'AIRPORT ENTRANCE'):recovery()?(recoveryScene?.ground?'ROCK LEDGE':recoveryScene?.sliding?'SLIDING WRECK':recoveryScene?.stage==='peoplePickup'?'SURVIVORS':recoveryScene?.action==='drop'?'DROP-OFF':'RECOVERY'):ambulance()?(medLoaded?(gateMarker?'EMERGENCY ENTRANCE':'HOSPITAL LANDING'):(gateMarker?'ROAD PICKUP':'PATIENT PICKUP')):contract?.target?contract.target.verb:roadDestination?'FREIGHT DELIVERY':'RUNWAY',approachDirection:approach?.dir??rollout?.dir??chooseApproach(activeRunway()).dir});}
+ catch(e){render3d=null;canvas3d.hidden=true;canvas3d.setAttribute('aria-hidden','true');canvas.hidden=false;canvas.setAttribute('aria-hidden','false');$('rendererLabel').textContent='COMPATIBILITY GRAPHICS';console.warn('WebGL fallback:', e.message);}}
+ if(!render3d){world();if(cam)cockpit();else truck();}
+ const emsActive=started&&ambulance()&&!done, heavyActive=started&&recovery()&&!done;
+ document.body.classList.toggle('recovery-mode',heavyActive);$('recoveryHost').hidden=!heavyActive;
+  document.body.classList.toggle('roadJob',!!contract);$('hoverToggle').hidden=!started||done||!!contract;
+ const boost=$('roadster'),guideButton=$('wreckApproach');
+ boost.classList.toggle('boost-live',roadster);boost.setAttribute('aria-pressed',String(roadster));
+ boost.textContent=roadsterLaunch?'Roadster lifting':roadster?'Roadster ON (I)':'Roadster (I)';
+ guideButton.hidden=!heavyActive||!['pickup','drop'].includes(recoveryScene?.action);
+ guideButton.textContent=wreckApproach?'Cancel approach (M)':recoveryScene?.action==='drop'?'Guide to drop-off (M)':recoveryScene?.stage==='peoplePickup'?'Guide to survivors (M)':'Guide to wreck (M)';
+ guideButton.setAttribute('aria-pressed',String(!!wreckApproach));
+ $('winchToggle').hidden=!heavyActive||!!recoveryScene?.ground;
+ $('craneToggle').hidden=!heavyActive||recoveryScene?.stage!=='clearRocks';
+ $('craneToggle').disabled=!recoveryScene?.canWinch&&!recoveryScene?.winching;
+ $('craneToggle').textContent=recoveryScene?.winching?'Stop crane':'Clear rocks (U)';
+ $('roverToggle').hidden=!heavyActive||recoveryScene?.stage!=='sendRover';
+ $('roverToggle').disabled=!recoveryScene?.canWinch&&!recoveryScene?.winching;
+ $('roverToggle').textContent=recoveryScene?.winching?'Stop rover':'Deploy rover (O)';
+ $('hoverToggle').textContent=hover?(hover.landing?'Rotor landing':speed>13?'Hover braking (J)':'Hover ON (J)'):'Hover (J)';
+ $('hoverToggle').setAttribute('aria-pressed',String(!!hover));$('winchToggle').textContent=recoveryScene?.winching?'Stop operation':recoveryScene?.ground?'Use equipment (Y)':'Winch (Y)';
+ $('winchToggle').setAttribute('aria-pressed',String(!!recoveryScene?.winching));
+ document.body.classList.toggle('ems-active',emsActive);
+ $('hudBrand').textContent=bridge?'OCEAN BRIDGE RESCUE':heavyActive?'HEAVY RECOVERY':emsActive?'922 AIR AMBULANCE':'HIGHWAY 89';$('hudBrand').classList.toggle('emsTag',emsActive);
+ $('hudRoute').textContent=bridge?(bridge.towing?'TOW TO NORTH SHORE':'REACH THE STRANDED VAN'):heavyActive?(recoveryMission?.title||'ROTOR RESPONSE'):emsActive?(medLoaded?'PATIENT TRANSFER':'INCIDENT RESPONSE'):'FREEBYTESTUDIO · TORONTO';
+ const cityDrive=started&&!done&&(roadCruise||freeFlight)&&!flight.active&&flight.alt<2;
+ window.paint401(cityDrive,track(z)+x,z,yaw,elapsed);
+ $('districtStarts').hidden=!roadCruise||Routes89.index(track(z)+x,z)!==0;
+ if(cityDrive&&z>=City401.taper&&z<=City401.end){
+  $('hudBrand').textContent=Routes89.names[Routes89.index(x,z)+1].toUpperCase();
+  $('hudRoute').textContent=City401.inGrid(z)?$('hudBrand').textContent+' · FREE DRIVE':z<City401.entry?(Math.cos(yaw)>0?'NORTHBOUND EXPRESSWAY':'SOUTHBOUND EXPRESSWAY'):'NORTH COAST';
+ }
+ $('emsSiren').hidden=!emsActive;$('emsSiren').setAttribute('aria-pressed',String(emsSiren));
+ $('emsSiren').textContent=emsSiren?'Siren on':'Siren off';
+ const patientTarget=emsActive?activeRunway():null;
+ const patientParked=emsActive&&flight.alt<.2&&!flight.active&&speed<3&&(nearRoadEntrance(patientTarget)||nearMissionSpot(patientTarget)&&airportAt(track(z)+x,z)?.id===patientTarget.id);
+ $('patientAction').hidden=!patientParked;$('patientAction').textContent=medLoaded?'Hand over patient':patientProcedure?ems.procedure+' · '+Math.max(0,Math.ceil(ems.hold-patientProcedure.time))+' s':ems?.procedure??'Load patient';
+ const currentField=airportAt(track(z)+x,z), flightField=activeRunway(),landingInRange=fieldRange(flightField);
+ const displayRoute=emsActive?ems:pendingCall;
+ const absoluteX=track(z)+x;
+ if(!roadDispatch||!groundGate)roadRouteCache=null;
+ else if(!roadRouteCache||roadRouteCache.id!==activeEmsTarget.id||Math.hypot(roadRouteCache.x-absoluteX,roadRouteCache.z-z)>42){
+  roadRouteCache={id:activeEmsTarget.id,x:absoluteX,z,plan:hospitalRoads?.routeTo?.(activeEmsTarget.id,{x:absoluteX,z})??null};
+ }
+ const roadPlan=roadRouteCache?.plan??null;
+ dispatch?.update({active:emsActive,incoming:!!pendingCall,paused,z,x,alt:flight.alt,speed,heading:yaw,
+  target:patientTarget,roadMode:!!groundGate,groundDelivery:!!groundGate&&medLoaded,groundTarget:groundGate,groundRoute:roadPlan,incident:displayRoute?field(displayRoute.incident):null,hospital:displayRoute?field(displayRoute.hospital):null,
+  base:displayRoute?field(displayRoute.base):null,callId:displayRoute?.id,report:displayRoute?.report,
+  loaded:medLoaded,seconds:Math.max(0,Math.ceil(medDeadline-elapsed)),siren:emsSiren,patientParked,atTarget:currentField?.id===patientTarget?.id||nearRoadEntrance(patientTarget),
+  patientPercent:integrity,fuel:flight.fuel,fuelNotice:emergency?'Landing jets · high fuel burn':flight.tanker?flight.sosStatus:flight.fuel<20?'Low fuel · consider SOS':'',
+  vertical:flight.vertical,gearExtended,desiredGear,activeFlight:flight.active,approach:!!approach,canApproach:landingInRange,
+  rollout:!!rollout,takeoffRun:!!takeoffRun,emergencyLanding:!!emergency,landingInRange,approachDirection:approach?.dir??rollout?.dir??chooseApproach(flightField).dir,atWaypoint:!!patientTarget&&(nearMissionSpot(patientTarget)||nearRoadEntrance(patientTarget))});
+ const verticalButton=$('verticalLand');verticalButton.hidden=!(heavyActive&&recoveryScene?.stage==='ledgeLanding')&&(!flight.active||flight.alt<12)&&!emergency;
+ verticalButton.setAttribute('aria-pressed',String(!!emergency||!!ledgeAssist));verticalButton.textContent=emergency?'Jets firing':roadster?'Land straight down (V)':ledgeAssist?'Cancel vertical approach':heavyActive?'Vertical land (V)':'Vertical land';
+ $('rocketGlow').style.opacity=emergency?String(.52+Math.sin(elapsed*25)*.12):'0';
+ $('landingCue').hidden=!emergency&&!rollout&&!touchdown&&!ledgeAssist;
+ $('landingText').textContent=touchdown&&flight.alt<.2?touchdownLabel:emergency?'VERTICAL LAND · '+Math.round(flight.alt)+' FT':ledgeAssist?'LINING UP WITH THE LEDGE · GEAR DOWN':rollout?'FLARE · GEAR DOWN':'';
+
+ const weather=$('weather');weather.hidden=storm<=0;weather.style.opacity=storm*.82;
+ $('impactFlash').style.opacity=String(lastIncident.shake*.73);
+ const flash=$('patrolFlash'), p=lastIncident.police, phase=Math.floor(elapsed*10)%8, showFlash=p?.active&&Math.abs(p.z-z)<175&&(phase===0||phase===1||phase===2||phase===3);
+ flash.style.opacity=showFlash?String(.30*lastIncident.siren):'0';
+ if(showFlash)flash.style.background='radial-gradient(ellipse at 50% 54%,transparent 58%,'+(phase%2?'#225aff95':'#ff2e1e95')+')';
+ $('glassDamage').style.opacity=cam&&lastIncident.dent>.44?String(lastIncident.dent*.77):'0';
+ $('damage').textContent='Truck '+lastIncident.condition+'%';
+ $('damage').classList.toggle('condition-damaged',lastIncident.condition<68);
+ const pct=flight.fuel, status=$('stationHint'),fb=$('fuelBar'), flyButton=$('fly'), refButton=$('refuel');
+ const showingFlight=flight.active||flight.alt>1;
+ document.body.classList.toggle('flightHud',showingFlight);$('flightKeys').hidden=!flight.active;$('levelFlight').disabled=!!approach||!!hover;
+ $('fuelPct').textContent=Math.round(pct)+'%';fb.style.width=pct+'%';fb.classList.toggle('low',pct<23);
+ $('tankReadout').textContent='Main '+Math.round(flight.mainLiters)+' L · Reserve '+Math.round(flight.reserveLiters)+' L';
+ $('altBadge').textContent=flight.alt>1?Math.round(flight.alt)+' ft':'';
+ const rwy=activeRunway(), canApproach=landingInRange;
+ flyButton.textContent=hover?(hover.landing?'Cancel rotor landing':'Wing flight (F)'):emergency?'Vertical landing':takeoffRun?'Cancel takeoff':rollout?'Landing':approach?'Cancel approach':flight.active&&canApproach?'Approach':flight.active?(emsActive?'Runway out of range':'Land'):flight.alt>1?'Landing':'Fly';
+ if(heavyActive&&!flight.active&&!emergency)flyButton.textContent='Take off (F)';
+ const gearLabel=desiredGear?(gearExtended>.93?'Gear down':'Gear lowering'):(gearExtended<.07?'Gear up':'Gear raising');
+ $('landingGear').textContent=gearLabel;$('landingGear').setAttribute('aria-pressed',String(desiredGear));
+ $('fastKey').textContent=hover?'Forward':flight.active?'Throttle +':'Gas';$('slowKey').textContent=hover?'Backward':flight.active?(recoveryMission?.staging?'Slow':'Throttle −'):'Brake';
+ const navX=recoveryScene?.target?.x??groundGate?.x??rwy.x,navZ=recoveryScene?.target?.z??groundGate?.z??pointZ(rwy);
+ const dx=navX-(track(z)+x), dz=navZ-z, leg=Math.hypot(dx,dz);
+ const relative=wrap(Math.atan2(dx,dz)-yaw), guidance=Math.abs(relative)<=.184?'straight ahead':Math.abs(relative)>2.60?'behind you':relative>0?'turn right':'turn left';
+ const fix=flight.active&&!roadCruise||rollout||mode==='rescue'||emsActive||airDelivery;
+ const laneCue=!bridge&&!showingFlight&&!emsActive&&!heavyActive&&!freeFlight&&mode!=='rescue'?highway.cue({z,roadCruise,direction:Math.cos(yaw)*driveDir}):'';
+ const ledgeCue=recoveryScene?.stage==='ledgeLanding'?(emergency?'VERTICAL DESCENT · WATCH THE ROCK WALL':ledgeAssist?'VERTICAL APPROACH · V TO CANCEL':!flight.active?'F TAKE OFF · THEN V VERTICAL LAND':'LEDGE '+guidance.toUpperCase()+' · V VERTICAL LAND'):recoveryScene?.stage==='clearRocks'?'PARKED ON LEDGE · U CLEAR ROCKS':recoveryScene?.stage==='sendRover'?'PARKED ON LEDGE · O DEPLOY ROVER':recoveryScene?.load?'WRECK ON CABLE · fly to the recovery turnout':'SLOW NEAR TARGET · J precision hover · Y winch';
+ const nav=routeGuidance();window.route89=nav;navUI?.paint($('cockpitNav'),nav);
+ $('flightNav').textContent=hover&&!heavyActive?(hover.landing?'VERTICAL ROTOR DESCENT':'HOVER · W/S forward/back · A/D slide · Q/Z height · V land'):heavyActive?(hover?(hover.landing?'ROTOR LANDING':'HOVER · W/S forward/back · A/D slide · Q/Z height'):ledgeCue):patientParked?(medLoaded?'HAND OVER PATIENT · press P':patientProcedure?ems.procedure.toUpperCase()+' · STAY PARKED':ems.procedure.toUpperCase()+' · press P'):takeoffRun?'TAKEOFF ROLL · hold Gas to 55 MPH':emergency?'VERTICAL LANDING · heavy fuel burn':rollout?'RUNWAY LANDING · braking':approach?rwy.name+' · '+(approach.phase==='intercept'?(flight.alt>440?'DESCENDING TO APPROACH':'JOINING APPROACH'):gearExtended<.86?'LOWERING GEAR':'GLIDE PATH ACTIVE'):
+   nav?'':fix?(emsActive?(medLoaded?'HOSPITAL · ':'PICKUP · '):'')+(groundGate?.label??rwy.name)+' · '+(leg<328?Math.round(leg*.3048)+' m':(leg/ftKm).toFixed(2)+' km')+' · '+(groundGate?'follow road map':guidance)+(flight.active&&canApproach?' · F to land':''):laneCue;
+
+ flyButton.setAttribute('aria-pressed',String(flight.active));refButton.classList.toggle('ready',flight.parked&&speed<1.4&&flight.alt<1);
+ status.classList.toggle('fuelAlert',pct<19||flight.active);
+ const nextPump=flight.ahead?Math.max(0,flight.ahead.z-z):Infinity;
+ status.textContent=flight.refueling?'Refueling · stay parked':flight.parked&&!showingFlight?(speed<1.4?'At pump · press E to refuel':'Fuel lane · stop by the pumps'):flight.local&&!showingFlight?'Fuel stop on your right':showingFlight?(emergency?'Landing jets · high fuel burn':flight.active?(approach?'Landing assist':Math.abs(flight.vertical)>8?(flight.vertical>0?'Climbing':'Descending')+' · '+Math.round(Math.abs(flight.vertical)*60)+' ft/min':'Holding altitude')+' · Q / Z':'Auto-landing'):Number.isFinite(nextPump)?'Fuel stop · '+(nextPump/3280.84).toFixed(2)+' km':'No more fuel stops';
+ $('reverse').textContent=driveDir<0?'Drive':'Reverse';
+ $('reverse').setAttribute('aria-pressed',String(driveDir<0));
+ const eta=$('tankerEta');eta.hidden=!flight.tanker?.serving;
+ eta.textContent=flight.tanker?.connected?'TANKER · FUEL TRANSFER':Number.isFinite(flight.sosEta)?'TANKER ETA · ~'+flight.sosEta+' s':'TANKER · FORMING UP';
+ $('sos').classList.toggle('signal',Boolean(flight.tanker?.serving));
+ $('sos').textContent=flight.tanker?.serving?'Cancel SOS':'SOS';
+ $('creditBalance').textContent=Math.floor(flight.credits)+' pts';
+ $('sos').title=flight.tanker?.serving?'Cancel tanker request (T)':'Call Red Mesa Regional tanker (T) · '+(flight.freeSOS?'First call free':flight.sosPrice+' pts');
+ $('sos').setAttribute('aria-label',flight.tanker?.serving?'Cancel SOS tanker request':flight.freeSOS?'SOS tanker: first call free':'SOS tanker: '+flight.sosPrice+' points');
+ $('creditNote').textContent=flight.tanker?flight.sosStatus||'Air tanker incoming':flight.local&&!showingFlight?'Full fill '+flight.stationFullPrice+' pts':showingFlight?(flight.freeSOS?'First SOS free':'SOS '+flight.sosPrice+' pts')+' · +10 pts/km':flight.earnedKm.toFixed(2)+' km · +10 pts/km';
+ const challenge=null;
+ $('challenge').textContent=contract?contract.status(elapsed,integrity):challenge?challenge.title+' · '+challenge.goal:'';
+ const hazard=$('hazard');
+ hazard.textContent=lastIncident.police?.active?(lastIncident.police.stage==='arriving'?'PATROL APPROACHING':'PATROL · STOP WHEN SAFE'):lastIncident.dispatch?'PATROL DISPATCHED':pavement&&!showingFlight?String(pavement.road?.label||(bridge?'US 89 · Ocean Bridge':'Paved access road')).toUpperCase():(emsActive&&(showingFlight||airportAt(track(z)+x,z))?'':lastIncident.warning?.label||'');
+ $('mph').textContent=Math.round(showingFlight?speed*1.609344:speed);$('speedUnit').textContent=showingFlight?'KM/H':'MPH';
+ $('distance').textContent=contract?.target?(Math.hypot(contract.target.x-x-track(z),contract.target.z-z)/3280.84).toFixed(2)+' km to '+contract.target.verb.toLowerCase():bridge?(bridge.target?.label||'Ocean bridge'):heavyActive?(recoveryScene?.target?.label||'Recovery dispatch'):roadCruise?(City401.inValley(z)?City401.guidance(track(z)+x,z,yaw,elapsed).street:highway.highwayInfo(z).name+' · US 89'):freeFlight?flight.earnedKm.toFixed(2)+' km traveled':mode==='rescue'?medLoaded?'Medical cargo · '+Math.max(0,Math.ceil(medDeadline-elapsed))+' sec':'Medical pickup ahead':emsActive?medLoaded?'Patient transfer · '+Math.max(0,Math.ceil(medDeadline-elapsed))+' sec':'Respond to incident':(Math.abs((showingFlight?runways[1].from:deliveryBay.z)-z)/3280.84).toFixed(2)+' km to delivery';
+ $('cargo').textContent=heavyActive?(recoveryScene?.load?'On the cable: '+recoveryScene.load:'Winch not loaded'):freeFlight?'SKY CRUISE':emsActive?medLoaded?'Patient '+Math.round(integrity)+'%':'Patient not aboard':'Cargo '+Math.round(integrity)+'%';
+ $('power').textContent=showingFlight?(hover?'ROTOR POWER · '+(hover.landing?'LANDING':'HOLD'):emergency?'VERTICAL LANDING JETS':approach?'GLIDE / AUTO THRUST':rollout?'RUNWAY BRAKING':'THRUST '+Math.round(jetThrottle*100)+'%'):(driveDir<0?'GEAR R':'GEAR '+gear)+' · '+Math.round(rpm/10)*10+' RPM'+(retarder?' · ENG BRAKE':'');$('bar').style.width=clamp(z/(freeFlight||roadCruise?skyLoop:finish)*100,0,100)+'%';$('notice').textContent=noticeFor>0?notice:'';
+
+ requestAnimationFrame(frame);}
+// Keep service interactions out of the driving area until the window is reached.
+const service=$('shops89'),order=$('order89');
+function serviceAt(){
+ if(!started||paused||done||careerOpen||flight.alt>=1||flight.active||speed>=1)return null;
+ const p=Plazas.closest(track(z)+x,z,61);
+ if(p){const [u,v]=p.local(track(z)+x,z);if(u>49&&u<109&&Math.abs(v)<55)return p}
+ return null
+}
+function updateServices(){
+ const p=serviceAt();order.hidden=!p;
+ if(p)order.textContent=p.hq?'HQ · Garage':'Order · Drive-through';
+}
+function serviceButton(title,fn,sub=''){
+ const b=document.createElement('button');b.textContent=title;b.type='button';b.onclick=fn;
+ if(sub){const t=document.createElement('span');t.textContent=sub;b.append(t)}
+ $('shopItems').append(b);return b
+}
+function shopHeading(brand,title,info){
+ $('shopBrand').textContent=brand;$('shopTitle').textContent=title;
+ $('shopInfo').textContent=info;$('shopItems').replaceChildren();$('shopStatus').textContent='';
+ keys.clear();if(!service.open)service.showModal()
+}
+function enterSite(p){
+ if(started&&!done)return;
+ if(service.open)service.close();
+ begin('explore',{kind:'street',label:p.name,x:p.x,z:p.z,heading:p.heading})
+}
+function useService(){
+ const p=serviceAt();if(!p)return;
+ if(p.hq){
+  shopHeading('TORONTO  /  GTA','FreebyteStudio','Fleet office & company garage');
+  serviceButton('Upgrade truck',()=>{service.close();showGarage()},career.state().points+' pts');
+  if(!contract)serviceButton('Freight dispatch',()=>{service.close();$('jobs').click()},'12 jobs');
+  serviceButton('Return to truck',()=>service.close());return
+ }
+ function paintShop(note=''){
+  const d=career.state();
+  shopHeading(p.district,p.name,'Buy supplies for the next successful delivery. Each item pays its listed bonus once.');
+  career.supplies.forEach((item,i)=>{
+   const held=d.supplies&(1<<i);
+   const b=serviceButton(item.name,()=>{
+    if(career.buySupply(i))paintShop(item.name+' packed · '+item.cost+' pts paid')
+   },held?'Packed':item.cost+' pts · +'+item.value+' on delivery');
+   const small=document.createElement('small');small.textContent=item.store;b.prepend(small);
+   b.disabled=!!held||d.allowance+d.points<item.cost
+  });
+  serviceButton('Continue driving',()=>service.close());
+  $('shopStatus').textContent=(note?note+' · ':'')+d.allowance+' store credit · '+d.points+' career pts'
+ }
+ paintShop()
+}
+order.onclick=useService;
+service.onclose=()=>{keys.clear()};
+$('hq89').onclick=()=>enterSite(Plazas.get('HQ'));
+$('plazas89').onclick=()=>{
+ const zones=['Toronto','New York','London','Green Valley','US 89 · Mountains'];
+ function list(){
+  shopHeading('DRIVE-THROUGHS','Choose a district','Start at a service window for coffee, Walmart or pharmacy supplies.');
+  for(const name of zones){
+   const stops=Plazas.sites.filter(p=>p.district===name&&!p.hq);
+   serviceButton(name,()=>{
+    shopHeading('DRIVE-THROUGHS',name,'Select a plaza to start a free drive.');serviceButton('‹  All districts',list);
+    for(const p of stops)serviceButton(p.name,()=>enterSite(p),'Drive here')
+   },stops.length+' plazas')
+  }
+ }
+ list()
+}
+
+H89.mount({keys,resize,live:()=>started&&!done&&!paused&&!careerOpen&&!document.querySelector('dialog[open]')&&$('overlay').hidden,
+ air:()=>flight.active,info:()=>({x:track(z)+x,z,yaw,track,car,nav:window.route89,cam,speed,steer,driveDir,flight}),
+ photo:()=>H89.capture(render3d?canvas3d:canvas,()=>{if(render3d&&window.scene89)render3d({...window.scene89,dt:0});else{world();if(cam)cockpit();else truck()}},resize)});
+requestAnimationFrame(frame);
+</script><script src="city-map.js?v=fb1"></script></body></html>

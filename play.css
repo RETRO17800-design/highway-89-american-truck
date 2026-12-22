@@ -1,0 +1,107 @@
+/* Visibility and safe areas */
+body.player89{--edge:clamp(9px,1.6vw,22px);--top89:max(var(--edge),env(safe-area-inset-top));--bt89:max(var(--edge),env(safe-area-inset-bottom));--lt89:max(var(--edge),env(safe-area-inset-left));--rt89:max(var(--edge),env(safe-area-inset-right));--tint:#091623b8;--rim:1px solid #ebf7ff50;--d:clamp(112px,min(18vw,23vh),158px);--key:calc(.343 * var(--d));touch-action:none;overscroll-behavior:none;-webkit-touch-callout:none;user-select:none}
+body.player89 button{touch-action:none;-webkit-tap-highlight-color:transparent}
+body.player89 :is(.touch,.bottom.card,.fuelbox,.top>.card:not(.tools),#sceneMissionPin,#recoveryHost,#dispatchHost,#oceanHost),body.pilot89 :is(footer,#data,#hint,header h1,header .panel>b,#ribbon){display:none!important}
+body.driver89 .hud .top{position:static!important;display:contents!important}
+body.player89:not(.toolOpen) :is(.hud .tools,main header){display:none!important}
+body.player89 .notice{position:fixed!important;top:auto!important;bottom:calc(var(--bt89) + 64px)!important;transform:translateX(-50%)!important;left:50%!important;max-width:35vw!important;pointer-events:none;font:600 12px/1.3 system-ui!important;text-align:center;white-space:normal;margin:0;padding:4px 8px!important;border-radius:6px}
+body.player89 .notice:empty,body.player89.clean89 :is(.notice,.landingCue){display:none!important}
+#player89{position:fixed;inset:0;margin:0;display:block;pointer-events:none;z-index:4;user-select:none;-webkit-user-select:none;touch-action:none;color:white;font:600 13px system-ui}
+#player89[hidden],body.noPad #sticks89,.clean89 #sticks89,.clean89 #hud89,body:not(.clean89) #return89{display:none!important}
+#player89 button,#prefs89 :is(button,select){background:var(--tint);border:var(--rim);padding:0;pointer-events:auto;box-shadow:0 3px 13px #050c1330,inset 0 1px 1px #fff1;font:700 12px system-ui;cursor:pointer;min-width:0;min-height:0;border-radius:10px;color:white}
+#player89 button:is(:hover,:focus-visible),#prefs89 button:hover{background:#203c51ec}
+#player89 button:active,#player89 .is-down,.toolOpen #tools89{background:#294f62ef;border-color:#87f4da}
+#top89{position:absolute;right:var(--rt89);top:var(--top89);display:flex;gap:6px}
+#player89 #top89 button,#return89{width:39px;height:39px;display:grid;place-items:center;border-radius:50%}
+#top89 svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#return89{position:absolute;top:var(--top89);right:var(--rt89)}
+#locator{position:absolute;top:var(--top89);left:var(--lt89);display:flex;align-items:flex-start;gap:9px}
+#player89 #chart89{position:relative;border:2px solid #d7f2fa9c;border-radius:50%;width:clamp(76px,9vw,118px);aspect-ratio:1;overflow:hidden;padding:0;box-shadow:0 3px 9px #0004}
+#chart89 canvas{display:block;position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+#course89,#dials89,#flash89:not(:empty){background:linear-gradient(120deg,#071422d9,#102330b3);border-radius:9px;padding:9px 12px;box-shadow:0 2px 12px #04151b26;border:1px solid #dbf4ff36;font:650 13px/1.36 system-ui;text-shadow:0 1px 3px #0006;min-width:0;max-width:min(250px,33vw)}
+#course89 b{font-size:10px;letter-spacing:.065em;color:#82ead9;text-transform:uppercase}
+#course89 small{font-size:11px;color:#e1ecf3;display:block;font-weight:550}
+#course89 :is(b,div,small){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#course89 b{-webkit-line-clamp:1}
+#course89 small:empty{display:none}
+#dials89,#flash89{position:absolute;left:50%;transform:translateX(-50%);text-align:center;bottom:var(--bt89);padding:5px 18px}
+#dials89{border-bottom:2px solid #79daca;line-height:1.05;font-variant-numeric:tabular-nums}
+#meter89{font-weight:800;font-size:23px;letter-spacing:-.045em}
+#read89{color:#b2ede4;font-size:10px;letter-spacing:.07em;text-transform:uppercase;margin:3px auto;white-space:pre}
+#flash89{bottom:20vh}
+#context89{position:absolute;right:var(--rt89);top:calc(var(--top89) + 48px)}
+#context89 button{padding:9px 13px;border-color:#ffbd56;color:#ffe1a5}
+#stick89,#keys89{position:absolute;bottom:var(--bt89);width:var(--d);height:var(--d)}
+#stick89{pointer-events:auto;left:var(--lt89);border-radius:50%;border:1px solid #fff6;background:radial-gradient(#06101c8a 36%,#182c3938 37% 60%,#0713216e 61%);display:grid;place-items:center;touch-action:none;cursor:grab;box-shadow:inset 0 3px 14px #0c131f66}
+#stick89:after,#stick89:before{content:'';width:6px;height:6px;position:absolute;left:9%;top:48%;transform:rotate(-45deg);border:solid #fffd;border-width:2px 0 0 2px}
+#stick89:after{left:86%;transform:rotate(135deg)}
+#stick89 i{width:43%;height:43%;border:1px solid #d7e8f8b0;box-shadow:0 5px 14px #030c1955,inset 0 2px 4px #deeffc38;border-radius:50%;background:radial-gradient(circle at 50% 40%,#456077c9,#071521dc);z-index:1}
+#keys89{right:var(--rt89)}
+#keys89 button{position:absolute;width:var(--key);height:var(--key);display:grid;align-content:center;justify-items:center;gap:0;border-radius:50%;background:radial-gradient(circle at 45% 25%,#23384bc9,#04101cd9);line-height:1}
+#keys89 strong{font:500 calc(var(--key)*.44)/.98 system-ui;color:inherit}
+#keys89 span{font:700 calc(var(--key)*.174)/1.5 system-ui;color:white}
+#keys89 #fast89{left:33%;bottom:0;color:#78e5ff;border-color:#8ae0ffac}
+#keys89 #slow89{left:0;top:33%;color:#ffacd6}
+#keys89 #view89{left:33%;top:0;color:#6bf9c0}
+#keys89 #side89{top:33%;right:0;color:#ff987e}
+#keys89 button.is-down{background:#122332;box-shadow:inset 0 0 18px currentColor;scale:.94}
+body.player89.toolOpen :is(.hud .tools,main header){position:fixed!important;top:calc(var(--top89) + 47px)!important;right:var(--rt89)!important;left:auto!important;display:flex!important;flex-direction:column;gap:9px;align-items:stretch;padding:12px!important;max-height:calc(100dvh - 95px)!important;width:min(330px,91vw)!important;max-width:none!important;box-sizing:border-box;pointer-events:auto;overflow:auto;touch-action:pan-y;background:#091b29f7!important;border:var(--rim);border-radius:12px;z-index:8}
+body.toolOpen .cockpit-deck__header{display:none!important}
+body.toolOpen #cockpit-extra[hidden],body.toolOpen .tools .cockpit-deck__core{display:block!important;position:static!important;margin:0!important;padding:0!important;box-shadow:none!important;border:none!important;background:none!important}
+body.toolOpen .tools .cockpit-deck__grid,body.toolOpen header nav,#prefs89{display:grid!important;max-width:100%!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+body.toolOpen header :is(button,a),body.toolOpen .tools :is(button,select),body.toolOpen #prefs89 button{padding:7px 5px!important;text-align:center;min-height:36px;border:1px solid #fff3;touch-action:pan-y;font:600 12px system-ui!important;white-space:normal!important}
+#prefs89 label,#extra89{grid-column:1/-1;display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:#c4dee9;font:600 11px system-ui}
+#prefs89 label{justify-content:space-between}#prefs89 select{padding:6px}
+#extra89>*{margin:0;font-size:11px;max-width:100%}
+#prefs89 [hidden]{display:none!important}
+body.toolOpen #sticks89,body.toolOpen #context89{display:none}
+body.toolOpen #player89{z-index:1}
+body.player89 .landingCue{top:12%!important;max-width:38vw!important;font-size:11px!important}
+body.player89 #board{max-height:88dvh;overflow:auto}
+#board,#board button,body.player89 .sheet,body.player89 .sheet button{touch-action:pan-y}
+body.player89 .welcome89 #help89{display:none}
+body.player89 .welcome89 #eyebrow{display:none}
+body.player89 .welcome89 #mainActions button{font-size:14px;letter-spacing:.01em;padding:11px 7px}
+body.player89 .welcome89 #mainActions #yyz{background:linear-gradient(95deg,#114866,#162e46);border-color:#8ce8d98c;color:#dcfffa}
+body.player89 .welcome89 #mainActions #start{background:linear-gradient(100deg,#ffba59,#ffcc7f);color:#14212c}
+body.player89 #mainActions button:hover{border-color:#ffd18a}
+body.player89 .welcome89{overflow:auto}
+body.player89 .welcome89 #headline{margin-bottom:18px}
+body.player89 #overlay{z-index:10}
+@media(max-width:740px),(max-height:520px){
+ #top89{gap:4px}#player89 #top89 button{width:34px;height:34px}#course89{padding:6px 8px;font-size:11px;max-width:min(188px,33vw)}#course89 b,#course89 small{font-size:9px}
+ #dials89{padding:4px 11px}#meter89{font-size:18px}#read89{font-size:9px}#player89 #chart89{width:65px}
+ body.player89{--d:clamp(114px,18vw,132px)}
+ body.player89 .notice{font-size:10px!important;bottom:66px!important}
+ body.player89 .welcome89 #mainActions button{font-size:12px;padding:9px 4px}
+ body.player89 .welcome89 #headline{margin:4px 0 10px}
+}
+@media(max-width:520px){
+ #locator{gap:5px}#course89{max-width:calc(100vw - 235px)}
+ .pilot89 #course89{max-width:45vw}
+ #dials89{padding:5px 6px;max-width:100px}
+ #read89{white-space:normal;letter-spacing:0}
+ body.player89{--d:clamp(96px,29vw,124px)}
+ #keys89 button{--key:calc(.375 * var(--d))}
+ body.player89 .notice{bottom:125px!important;max-width:80vw!important}
+}
+@media(max-width:375px){#player89 #top89 button{width:30px;height:30px}#locator{flex-direction:column}#course89{max-width:138px}}
+body.player89{touch-action:auto}
+#view3d,#road,.pilot89>canvas,#player89{touch-action:none}
+.pilot89 main{display:contents!important}
+.pilot89 main header{pointer-events:auto}
+body.toolOpen .hud .tools{z-index:9!important}
+body.player89:not(.toolOpen) .hud .tools.cockpit-deck{display:none!important}
+body.player89:not(.toolOpen) .hud .tools.cockpit-deck *{pointer-events:none}
+.player89 .hud:has(.tools){z-index:2}
+body.player89 .hud:has(#overlay){z-index:auto}
+.pilot89 .panel select{pointer-events:auto}
+body.player89 #extra89 #flightNav:empty{display:none}
+canvas[hidden],#player89[hidden]{display:none!important}
+#player89{touch-action:none}
+body.toolOpen .tools,.tools button,.tools #prefs89{touch-action:pan-y!important}
+body #player89{width:100%;height:100%;max-width:none;max-height:none}
+body.pilot89 #player89 button{max-width:none}
+body.pilot89 #player89 #top89{max-width:none}
+body.pilot89.toolOpen header .panel{max-width:100%;padding:0}
+body.pilot89.toolOpen header nav{max-width:none}

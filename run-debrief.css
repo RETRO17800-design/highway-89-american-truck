@@ -1,0 +1,6 @@
+#runDebrief[hidden]{display:none}
+#runDebrief{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0;padding:0}
+#runDebrief div{padding:9px 7px;background:#0d1f28b0;border:1px solid #809ea459;border-radius:7px}
+#runDebrief dt{font-size:.7rem;color:#b9d3d9}
+#runDebrief dd{margin:3px 0 0;font-size:.91rem;color:#f4fbff;font-weight:750;font-variant-numeric:tabular-nums}
+@media(max-width:430px){#runDebrief{grid-template-columns:repeat(2,minmax(0,1fr))}}

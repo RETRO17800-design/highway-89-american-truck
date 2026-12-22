@@ -1,0 +1,64 @@
+#overlay:has(.welcome89:not([hidden])){
+ place-items:center start;padding:0 6vw;
+ background:linear-gradient(90deg,#060f19f5,#07101bd4 24%,#09111a55 51%,transparent 72%),url(mesa.webp) center/cover #142536
+}
+#mainSheet.welcome89{background:none;border:0;padding:18px 0;width:min(438px,100%);box-shadow:none;border-radius:0;scrollbar-width:thin}
+.welcome89 #eyebrow,#board .brand{letter-spacing:.21em;font-weight:800;font-size:13px;color:#ffbc62}
+.welcome89 #headline{font:bold italic clamp(46px,5.9vw,85px)/1 Arial,sans-serif;letter-spacing:-.075em;text-transform:uppercase;text-shadow:0 5px 16px #0005;margin:12px 0 28px}
+.welcome89 #headline:after{content:"AMERICAN TRUCK";display:block;letter-spacing:.39em;font:800 16px/1.6 system-ui;letter-spacing:.39em;color:#ffcf8b}
+.welcome89 #blurb,#mainActions button[hidden]{display:none!important}
+.welcome89 #mainActions:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.welcome89 #mainActions button,#board button,#home89,#jobs{border:1px solid #dcf0ff4a;background:#0d1b29df;color:#fff;border-radius:7px;padding:13px 9px;cursor:pointer;font:bold 15px system-ui;letter-spacing:0;min-width:0}
+.welcome89 #mainActions #start{background:#ffb548;color:#19150f;border-color:#ffd898;font-weight:850}
+.welcome89 #mainActions #jobs{background:#713216dc;border-color:#ffb353}
+.welcome89 #mainActions button:hover,#board button:hover,#home89:hover,#jobs:hover{filter:brightness(1.27);border-color:#ffba5b}
+#help89{margin:18px 0 0;color:#e1e8ec;font-size:14px}
+#help89 summary{cursor:pointer}
+#board{width:min(92vw,480px);background:#101c27;color:white;border:1px solid #506172;border-radius:16px;padding:24px}
+#board::backdrop{background:#030910bb;backdrop-filter:blur(5px)}
+#board form{float:right}
+#board form button{padding:4px 12px;font-size:21px}
+#board h2{margin:8px 0;font-size:30px}
+#board p,#listings span{color:#cdd9e4;line-height:1.48}
+#listings button{display:block;width:100%;margin-top:10px;text-align:left;padding:16px;background:#1c3041}
+#listings strong{float:right;color:#ffbb61}
+#listings span{display:block;margin-top:5px;font-weight:400;font-size:14px}
+@media(max-width:780px) and (orientation:portrait){
+ #overlay:has(.welcome89:not([hidden])){background:linear-gradient(0deg,#07111b 5%,#091420d9 53%,transparent 82%),url(mesa.webp) 82% top/auto 54% no-repeat #08131e;place-items:end center;padding:0 4vw}
+ .welcome89 #headline{margin:6px 0 14px;font-size:44px}
+ .welcome89 #headline:after{font-size:12px}
+ .welcome89 #mainActions button{padding:11px 3px;font-size:13px}
+ #mainSheet.welcome89{max-height:78dvh}
+}
+@media(max-height:580px) and (orientation:landscape){
+ #mainSheet.welcome89{width:min(57vw,424px);padding:4px 0}
+ .welcome89 #headline{font-size:36px;margin:5px 0 9px}
+ .welcome89 #headline:after{display:none}
+ .welcome89 #mainActions button{padding:6px 2px;font-size:13px}
+ .welcome89 #mainActions:not([hidden]){gap:4px}
+}
+.roadJob :is(#fly,#hoverToggle,#roadster,#verticalLand,#landingGear){display:none!important}
+@media(max-width:650px){#sceneMissionPin{font-size:10px!important;top:37%!important} .roadJob #rendererLabel{display:none}}
+#mainSheet.welcome89{backdrop-filter:none;-webkit-backdrop-filter:none}
+#mainActions #hwy401,#mainActions #downtown401{background:#103d38ed;border-color:#73ccb094}
+#streetGuide:not([hidden]){margin-top:8px;font-size:14px;line-height:1.4;display:grid;gap:4px;pointer-events:auto}
+#streetStatus{color:#d5eef6;font-size:13px}
+#streetLight:not([hidden]){display:inline-block;margin-right:5px;width:10px;height:10px;border-radius:50%}
+#districtMap:not([hidden]){display:block;cursor:pointer;width:min(150px,16vw,21vh);border:1px solid #ffffff44;padding:0;overflow:hidden;border-radius:8px;background:#112730}
+#districtMap svg,#boroughMap svg{display:block;width:100%;height:auto}
+#cityAtlas{color:#ecf6ff;background:#102831;width:min(94vw,680px);max-height:94dvh;border:1px solid #5b8493;padding:14px 18px;border-radius:15px}
+#cityAtlas form{float:right}
+#cityAtlas button{border:1px solid #93b7bb;background:#244551;color:white;padding:9px 16px;border-radius:6px;cursor:pointer}
+#cityAtlas h2{margin:4px 0 13px;font-size:21px}
+#cityAtlas p{margin:0 0 10px;color:#c5e2e7;font-size:14px}
+#cityAtlas::backdrop{background:#06101ac9}
+#boroughMap svg{max-height:68dvh}
+.card:has(#streetGuide:not([hidden])) :is(#rendererLabel,#hazard,#bar,.progress){display:none}
+@media(max-width:740px),(max-height:540px){#streetGuide:not([hidden]){font-size:12px;line-height:1.15;gap:4px}#streetStatus{font-size:11px}#districtMap:not([hidden]){width:78px}#cityAtlas h2{font-size:17px}.card:has(#streetGuide:not([hidden])) #hudRoute{display:none}}
+@media(max-height:460px){#districtMap:not([hidden]){width:58px}}
+#cityAtlas{pointer-events:auto}
+#cityAtlas footer{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#cityAtlas footer button{background:#184e4c;padding:8px 12px;font-size:14px;border-color:#55a09a}
+#cityAtlas button:hover{border-color:#ffcc74}
+#cityAtlas footer[hidden]{display:none}
+.welcome89 #mainActions #yyz{grid-column:1/-1;background:#174466ed;border-color:#91d6ff;color:white}
